@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หมุนลุ้นกรูมมิ่งฟรี</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ลุ้นกรูมมิ่ง">
+<meta name="theme-color" content="#8fdcf5">
+<meta name="claude:search" content="เกมวงล้อสุ่มรางวัลกรูมมิ่งสำหรับมือถือหรือแท็บเล็ตหน้าร้าน ลายหมาแมวน่ารักธีมอาบน้ำตัดขน ลูกค้าถ่ายรูปใบเสร็จ ระบบอ่านเลขที่ใบเสร็จ วันที่ และยอดรวมด้วย OCR ใส่เลขสมาชิก แล้วหมุนวงล้อที่มีเสียงติ๊กๆ ลุ้นส่วนลด ไถเท้าท้องก้นฟรี หรืออาบน้ำฟรี คูปองเก็บไว้กับเลขสมาชิกและมี QR ให้แคปหน้าจอ พนักงานค้นหาและกดใช้คูปองได้ คล้าย lucky draw หรือ spin the wheel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== สีหลักของหน้า (แก้ตรงนี้ที่เดียวเพื่อปรับโทนให้เข้ากับอาร์ตเวิร์ก) =====
+   --bg พื้นหลัง  --bg2 พื้นกล่องย่อย  --card การ์ด  --ink ตัวหนังสือ  --soft ตัวหนังสือรอง
+   --pink ปุ่มหลัก  --blue ปุ่มรอง  --deep เงาปุ่มรอง  --sun สีเน้น  --line เส้นขอบ */
+:root{color-scheme:light dark;
+--bg:light-dark(#8fdcf5,#0f2a40);--bg2:light-dark(#bfeeff,#16395a);--card:light-dark(#ffffff,#1b3550);--ink:light-dark(#173148,#f2f8ff);--soft:light-dark(#4f6b80,#a9c3d6);
+--pink:#ff7fa8;--sun:#ffd23f;--blue:#1f8fd6;--deep:#0f5f99;--line:light-dark(#d8eef8,#2b4c6b);--good:#1fae7a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 12% 18%,#ffffff55 0 18px,transparent 19px),radial-gradient(circle at 88% 9%,#ffffff44 0 26px,transparent 27px),radial-gradient(circle at 80% 62%,#ffffff33 0 14px,transparent 15px),radial-gradient(circle at 6% 78%,#ffffff33 0 22px,transparent 23px);background-attachment:fixed}
+h1,h2,.fun{font-family:Mali,Sarabun,sans-serif;font-weight:700;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,9vw,48px)}h2{font-size:clamp(24px,6.5vw,32px)}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.tag{font-size:14px;background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;margin-inline-end:auto}
+.icon{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.icon svg{width:22px;height:22px}
+.card{background:var(--card);border-radius:28px;padding:22px 20px;box-shadow:0 6px 0 light-dark(#5cbfe3,#081a2a)}
+.card+.card{margin-top:14px}
+.lead{color:var(--soft);margin:8px 0 16px}
+.hero{width:100%;display:block;margin:4px auto 10px;max-width:420px}
+button.main{display:block;width:100%;min-height:58px;border:0;border-radius:20px;background:var(--pink);color:#fff;font:700 21px Mali,Sarabun,sans-serif;cursor:pointer;box-shadow:0 5px 0 #d4507b}
+button.main:active{transform:translateY(3px);box-shadow:0 2px 0 #d4507b}
+button.main:disabled{opacity:.45;cursor:default}
+button.alt{background:var(--blue);box-shadow:0 5px 0 var(--deep)}
+button.ghost{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);font:600 16px Sarabun,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;min-height:54px;font:700 21px Sarabun,sans-serif;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:light-dark(#f6fcff,#0f2a40);color:var(--ink)}
+.steps{display:flex;gap:6px;margin:0 0 14px}.steps i{flex:1;height:7px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--pink)}
+.preview{width:100%;max-height:200px;object-fit:contain;border-radius:16px;background:var(--bg2);margin-bottom:12px}
+.wash{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.wash svg{width:72px;flex:none}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .25s}
+.read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:18px;margin:12px 0 6px;padding:14px 16px;border-radius:18px;background:var(--bg2)}
+.read dt{color:var(--soft)}.read dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.err{background:light-dark(#ffe3ec,#4a1f33);color:light-dark(#a3123f,#ffc2d2);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:700}
+.err:empty{display:none}
+.wheelbox{position:relative;width:min(90vw,430px);aspect-ratio:1;margin:6px auto 18px}
+.wheelbox canvas{width:100%;height:100%;display:block}
+.pin{position:absolute;left:50%;top:-10px;width:44px;height:58px;margin-left:-22px;transform-origin:50% 22%;z-index:2}
+.pin.wob{animation:wob .09s ease-out}
+@keyframes wob{0%{transform:rotate(0)}40%{transform:rotate(-16deg)}100%{transform:rotate(0)}}
+.hub{position:absolute;inset:39%;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 7px var(--deep),0 4px 10px #0003}
+.hub svg{width:78%}
+.result{text-align:center;position:relative;overflow:hidden}
+.result .fun.big{font-size:clamp(34px,10vw,50px);color:var(--pink);margin:6px 0 4px}
+.sub{color:var(--soft);font-weight:600;margin:0}
+.coupon{border:3px dashed var(--pink);border-radius:22px;padding:16px;margin:16px 0;background:var(--bg2)}
+.code{font:700 clamp(28px,8vw,40px)/1 Mali,monospace;letter-spacing:.06em;margin:4px 0 10px}
+.qr{width:180px;margin:0 auto;background:#fff;border-radius:12px;padding:8px}.qr svg{display:block;width:100%;height:auto}
+.bubbles span{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#bfeeffaa 60%,#8fdcf555);animation:up 3.2s ease-in infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-760px);opacity:0}}
+.tabs{display:flex;gap:8px;margin:4px 0 14px}.tabs button{flex:1;min-height:46px;border:0;border-radius:14px;background:var(--bg2);color:var(--ink);font:700 16px Sarabun,sans-serif;cursor:pointer}.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.cp{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}
+.cp b{font-size:18px}.cp .meta{font-size:14px;color:var(--soft)}
+.cp.used{opacity:.55}.cp button{margin-top:8px;min-height:46px;width:100%;border:0;border-radius:14px;background:var(--good);color:#fff;font:700 17px Sarabun,sans-serif;cursor:pointer}
+.cp button.sure{background:#e0434f}
+.hist{font-size:14px;max-height:240px;overflow:auto;border-top:1px solid var(--line);margin-top:10px}
+.hist div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.foot{font-size:13px;color:light-dark(#2c4a60,#a9c3d6);margin-top:22px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto 0;max-width:380px}
+.pad button{min-height:66px;border:0;border-radius:18px;background:var(--bg2);color:var(--ink);font:700 30px Mali,Sarabun,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--line);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pad .fn{font-size:18px;background:light-dark(#ffe3ec,#4a1f33)}
+.phone{font:700 clamp(30px,8vw,40px)/1.2 Mali,monospace;text-align:center;letter-spacing:.04em;padding:12px;border-radius:18px;border:3px dashed var(--pink);background:var(--bg2);min-height:66px;margin-top:8px}
+.pinshow{letter-spacing:.35em}.pinshow.empty{letter-spacing:normal}
+.phone.empty{color:var(--soft);font-size:20px;font-weight:600}
+.bc{background:#fff;border-radius:12px;padding:10px 12px 6px;margin:12px auto 0;max-width:380px}.bc svg{display:block;width:100%;height:auto}.bc p{margin:4px 0 0;font-size:13px;color:#173148;text-align:center;font-weight:700}
+.art{position:relative;width:100%;border-radius:20px;overflow:hidden;margin:0 0 12px}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art.empty{border:3px dashed light-dark(#ffffffdd,#ffffff66);background:light-dark(#ffffff44,#ffffff12);display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;color:var(--ink);padding:6px}
+.card .art.empty{border-color:var(--line);background:var(--bg2)}
+.net{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card)}.net.ok{color:var(--good)}.net.bad{color:#e0434f}
+@media(min-width:760px) and (orientation:landscape){#artHero{grid-row:span 3;margin:0}}
+[hidden]{display:none!important}
+@media(min-width:760px){main{max-width:720px;padding-top:20px}.card{padding:30px 34px}.wheelbox{width:min(64vh,560px)}h1{font-size:54px}}
+@media(min-width:760px) and (orientation:landscape){#sStart{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 28px;align-items:center;text-align:start!important}#sStart .hero{grid-row:span 3}main{max-width:980px}}
+@media(prefers-reduced-motion:reduce){.bubbles span,.pin.wob{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="art" id="artHead" data-art="header" data-size="2048x400" hidden></div>
+  <header>
+    <span class="tag" id="branchTag">ยังไม่ได้ตั้งสาขา</span>
+    <span class="net" id="net">กำลังเชื่อมต่อ…</span>
+    <button class="icon" id="mute" aria-label="ปิดเสียง"></button>
+    <button class="icon" id="gear" aria-label="เมนูพนักงาน"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2l1.6 2.7 3.1-.6.6 3.1L20 8.8 18.9 12l1.1 3.2-2.7 1.6-.6 3.1-3.1-.6L12 22l-1.6-2.7-3.1.6-.6-3.1L4 15.2 5.1 12 4 8.8l2.7-1.6.6-3.1 3.1.6z" opacity=".35"/></svg></button>
+  </header>
+
+  <!-- ===== พนักงาน: PIN ===== -->
+  <section class="card" id="sPin" hidden>
+    <h2>เมนูพนักงาน</h2>
+    <p class="lead">ใส่ PIN ส่วนตัวของคุณ (ผู้จัดการใส่ PIN ผู้จัดการ)</p>
+    <label for="pinIn">PIN</label>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off">
+    <div class="err" id="pinErr"></div>
+    <button class="main alt" id="pinOk" style="margin-top:14px">เข้าเมนูพนักงาน</button>
+    <button class="ghost" id="pinBack">กลับ</button>
+  </section>
+
+  <!-- ===== พนักงาน: เมนู ===== -->
+  <section class="card" id="sStaff" hidden>
+    <div class="art" data-art="menu" data-size="1600x400" hidden></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabC" aria-selected="true">ใช้คูปอง</button>
+      <button role="tab" id="tabS" aria-selected="false">ตั้งค่าสาขา</button>
+      <button role="tab" id="tabP" aria-selected="false">พนักงาน</button>
+    </div>
+    <div id="paneC">
+      <p class="sub" style="margin:0 0 6px">ค้นหาคูปองด้วย</p>
+      <div class="tabs" id="fMode"><button type="button" data-m="phone" aria-selected="true">เบอร์มือถือ</button><button type="button" data-m="member" aria-selected="false">เลขสมาชิก</button><button type="button" data-m="code" aria-selected="false">โค้ดคูปอง</button></div>
+      <input id="fVal" type="hidden">
+      <div class="phone empty" id="fShow" aria-live="polite"></div>
+      <div class="pad" id="fPad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" class="fn" data-k="clr">ล้าง</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="del" aria-label="ลบตัวสุดท้าย">ลบ</button>
+      </div>
+      <div id="fCodeBox" hidden><label for="find">โค้ดคูปอง</label><input id="find" autocomplete="off" autocapitalize="characters" placeholder="เช่น G1-ABC234"></div>
+      <button class="main alt" id="findGo" style="margin-top:14px">ค้นหา</button>
+      <div id="found"></div>
+    </div>
+    <div id="paneS" hidden>
+      <label for="branchSel">สาขาของเครื่องนี้</label>
+      <select id="branchSel"></select>
+      <button class="main alt" id="saveBranch" style="margin-top:14px">บันทึกสาขา</button>
+      <h3 style="margin:22px 0 4px">หมุนวันนี้ที่สาขานี้ <span id="todayCount"></span></h3>
+      <div class="hist" id="hist"></div>
+      <p class="sub" style="font-weight:400;font-size:14px">ข้อมูลอยู่ในฐานข้อมูลกลาง ลบหรือแก้จากหน้านี้ไม่ได้ เพื่อกันโกง</p>
+    </div>
+    <div id="paneP" hidden>
+      <p class="sub" style="font-weight:400">พนักงานแต่ละคนมี PIN ของตัวเอง ระบบจะจดชื่อคนที่ใส่ PIN ทุกครั้ง ห้ามใช้ 1234, 0000, เลขซ้ำ หรือเลขเรียง</p>
+      <div id="staffList"></div>
+      <label for="stName">ชื่อพนักงาน</label><input id="stName" autocomplete="off" placeholder="เช่น น้องเมย์">
+      <label for="stPin">PIN ส่วนตัว (4–6 หลัก)</label><input id="stPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+      <div class="err" id="stErr"></div>
+      <button class="main alt" id="stAdd" style="margin-top:12px">เพิ่มพนักงาน</button>
+    </div>
+    <p class="sub" id="whoTag" style="margin-top:14px;font-weight:400;font-size:14px"></p>
+    <button class="ghost" id="staffBack">ออกจากเมนูพนักงาน</button>
+  </section>
+
+  <!-- ===== ลูกค้า: หน้าแรก ===== -->
+  <section class="card" id="sStart" hidden style="text-align:center">
+    <div class="art" id="artHero" data-art="start" data-size="2048x1152" hidden></div>
+    <svg class="hero" viewBox="0 0 420 260" role="img" aria-label="น้องหมาอาบน้ำในอ่างฟองสบู่ กับน้องแมวถือแปรงหวีขน">
+      <ellipse cx="210" cy="246" rx="190" ry="12" fill="#0f5f99" opacity=".12"/>
+      <!-- อ่าง -->
+      <rect x="66" y="150" width="230" height="78" rx="34" fill="#ff7fa8"/>
+      <rect x="84" y="226" width="18" height="20" rx="6" fill="#d4507b"/><rect x="262" y="226" width="18" height="20" rx="6" fill="#d4507b"/>
+      <!-- หมา -->
+      <g>
+        <ellipse cx="180" cy="118" rx="58" ry="52" fill="#f4c27a"/>
+        <ellipse cx="128" cy="104" rx="20" ry="36" fill="#b9793f" transform="rotate(18 128 104)"/>
+        <ellipse cx="232" cy="104" rx="20" ry="36" fill="#b9793f" transform="rotate(-18 232 104)"/>
+        <ellipse cx="180" cy="138" rx="30" ry="22" fill="#fff3df"/>
+        <circle cx="160" cy="112" r="7" fill="#173148"/><circle cx="200" cy="112" r="7" fill="#173148"/>
+        <circle cx="162" cy="109" r="2.4" fill="#fff"/><circle cx="202" cy="109" r="2.4" fill="#fff"/>
+        <ellipse cx="180" cy="130" rx="9" ry="6.5" fill="#173148"/>
+        <path d="M170 142q10 9 20 0" stroke="#173148" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="148" cy="134" rx="9" ry="5" fill="#ff7fa8" opacity=".5"/><ellipse cx="212" cy="134" rx="9" ry="5" fill="#ff7fa8" opacity=".5"/>
+      </g>
+      <!-- ฟอง -->
+      <g fill="#fff">
+        <circle cx="92" cy="150" r="26"/><circle cx="126" cy="140" r="24"/><circle cx="160" cy="156" r="26"/><circle cx="200" cy="158" r="24"/><circle cx="238" cy="146" r="26"/><circle cx="272" cy="152" r="24"/>
+        <circle cx="168" cy="58" r="16"/><circle cx="196" cy="50" r="20"/><circle cx="222" cy="64" r="14"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-width="3" opacity=".9"><circle cx="70" cy="70" r="12"/><circle cx="104" cy="36" r="8"/><circle cx="270" cy="40" r="10"/><circle cx="56" cy="114" r="6"/></g>
+      <!-- แมว -->
+      <g>
+        <path d="M318 132l8-34 22 24z M374 132l-8-34-22 24z" fill="#8a8fa6"/>
+        <path d="M322 128l6-22 12 14z M370 128l-6-22-12 14z" fill="#ffb3c9"/>
+        <ellipse cx="346" cy="160" rx="40" ry="36" fill="#a9aec4"/>
+        <rect x="314" y="186" width="64" height="58" rx="26" fill="#a9aec4"/>
+        <circle cx="332" cy="156" r="5.5" fill="#173148"/><circle cx="360" cy="156" r="5.5" fill="#173148"/>
+        <path d="M341 168l5 4 5-4" fill="#ff7fa8"/>
+        <path d="M346 172q-6 7-12 3M346 172q6 7 12 3" stroke="#173148" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M312 166h-18M312 172l-16 5M380 166h18M380 172l16 5" stroke="#fff" stroke-width="2"/>
+        <!-- แปรง -->
+        <rect x="372" y="188" width="12" height="44" rx="5" fill="#1f8fd6" transform="rotate(-25 378 210)"/>
+        <rect x="384" y="168" width="30" height="20" rx="6" fill="#ffd23f" transform="rotate(-25 399 178)"/>
+      </g>
+      <!-- กรรไกร -->
+      <g transform="translate(36 186) rotate(-30)" fill="none" stroke="#0f5f99" stroke-width="5" stroke-linecap="round">
+        <circle cx="0" cy="0" r="9"/><circle cx="0" cy="26" r="9"/><path d="M8 4l34 16M8 22l34-16"/>
+      </g>
+    </svg>
+    <h1>ลุ้นอาบน้ำ<br>ตัดขนฟรี!</h1>
+    <p class="lead">ถ่ายรูปใบเสร็จ ให้พนักงานกรอกเลขสมาชิก แล้วหมุนวงล้อได้เลย ไม่ต้องสมัครหรือโหลดแอป</p>
+    <button class="main" id="go">เริ่มเลย ถ่ายรูปใบเสร็จ</button>
+  </section>
+
+  <!-- ===== ลูกค้า: ถ่ายใบเสร็จ + เลขสมาชิก ===== -->
+  <section class="card" id="sScan" hidden>
+    <div class="steps"><i class="on"></i><i id="st2"></i><i></i></div>
+    <div class="art" id="artScan" data-art="scan" data-size="1600x600" hidden></div>
+    <h2 id="scanTitle">ถ่ายรูปใบเสร็จ</h2>
+    <p class="lead" id="scanLead">ให้เห็นเลขที่ใบเสร็จ วันที่ และยอดรวมชัดๆ ถ่ายแนวตั้งหรือแนวนอนก็ได้</p>
+    <input id="photo" type="file" accept="image/*" hidden>
+    <input id="photoCam" type="file" accept="image/*" capture="environment" hidden>
+    <img class="preview" id="prev" alt="รูปใบเสร็จ" hidden>
+    <div id="ocrBox" hidden>
+      <div class="wash">
+        <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="26" fill="#f4c27a"/><ellipse cx="18" cy="40" rx="8" ry="15" fill="#b9793f"/><ellipse cx="62" cy="40" rx="8" ry="15" fill="#b9793f"/><circle cx="32" cy="42" r="3.5" fill="#173148"/><circle cx="48" cy="42" r="3.5" fill="#173148"/><ellipse cx="40" cy="52" rx="5" ry="3.5" fill="#173148"/><g fill="#fff"><circle cx="24" cy="20" r="9"/><circle cx="40" cy="14" r="11"/><circle cx="56" cy="20" r="9"/></g></svg>
+        <div><b id="ocrMsg">กำลังอ่านใบเสร็จ...</b><div class="bar"><b id="barFill"></b></div></div>
+      </div>
+    </div>
+    <dl class="read" id="readBox" hidden>
+      <dt>เลขที่ใบเสร็จ</dt><dd id="rNo">-</dd>
+      <dt>วันที่</dt><dd id="rDate">-</dd>
+      <dt>ยอดรวม</dt><dd id="rTotal">-</dd>
+    </dl>
+    <div class="err" id="rErr"></div>
+    <button class="ghost" id="ovBtn" hidden>พนักงานยืนยันใบเสร็จแทน</button>
+    <div id="ovBox" hidden class="read" style="display:block">
+      <b>สำหรับพนักงาน: ตรวจใบเสร็จจริงแล้วกรอกแทน</b>
+      <label for="ovNo">เลขที่ใบเสร็จ</label><input id="ovNo" autocomplete="off" placeholder="POS1-361323">
+      <label for="ovTotal">ยอดรวม (บาท)</label><input id="ovTotal" inputmode="decimal" autocomplete="off">
+      <label for="ovPin">PIN ส่วนตัวพนักงาน</label><input id="ovPin" type="password" inputmode="numeric" autocomplete="off">
+      <div class="err" id="ovErr"></div>
+      <button class="main alt" id="ovOk" style="margin-top:12px">ยืนยัน (ใบเสร็จวันนี้)</button>
+    </div>
+    <div id="phoneBox" hidden>
+      <div class="art" data-art="phone" data-size="1600x600" hidden></div>
+      <label for="cPhone" class="fun" style="font-size:24px">กรอกเบอร์มือถือของคุณ</label>
+      <input id="cPhone" type="hidden">
+      <div class="phone empty" id="cPhoneShow" aria-live="polite">แตะตัวเลขด้านล่าง</div>
+      <div class="pad" id="pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" class="fn" data-k="clr">ล้าง</button><button type="button" data-k="0">0</button><button type="button" class="fn" data-k="del" aria-label="ลบตัวสุดท้าย">ลบ</button>
+      </div>
+      <p class="sub" style="font-weight:400;font-size:14px;margin-top:8px">ใช้ค้นหาคูปองของคุณที่ร้านได้ทุกสาขา</p>
+      <div class="err" id="pErr"></div>
+      <button class="main" id="pOk" style="margin-top:12px">ต่อไป</button>
+    </div>
+    <div id="memberBox" hidden>
+      <div class="art" data-art="staff" data-size="1600x400" hidden></div>
+      <b id="mHead">สำหรับพนักงาน: กรอกเลขสมาชิกของลูกค้า</b>
+      <label for="member">เลขสมาชิก</label>
+      <input id="member" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="เช่น 138-12747 (พิมพ์แค่ตัวเลขก็ได้)">
+      <div class="sub" id="mNote" style="font-size:14px;margin-top:6px"></div>
+      <div class="sub" id="mPhoneShow" style="margin-top:8px"></div>
+      <label for="mPin">PIN ส่วนตัวพนักงาน</label>
+      <input id="mPin" type="password" inputmode="numeric" autocomplete="off">
+      <div class="err" id="mErr"></div>
+      <button class="main" id="mOk" style="margin-top:14px">ไปหมุนวงล้อ!</button>
+    </div>
+    <button class="main" id="snap">ถ่ายรูป หรือเลือกรูปใบเสร็จ</button>
+    <button class="ghost" id="snapCam">เปิดกล้องโดยตรง</button>
+    <p class="sub" id="camTip" style="font-weight:400;font-size:14px;margin-top:8px">ถ้ากล้องขึ้นจอดำ ให้ถ่ายด้วยแอปกล้องก่อน แล้วกดปุ่มบนเพื่อเลือกรูปจากคลังรูป</p>
+    <button class="ghost" id="retake" hidden>ถ่ายใบเสร็จใหม่</button>
+    <button class="ghost" id="cancel1">ยกเลิก</button>
+  </section>
+
+  <!-- ===== ลูกค้า: วงล้อ ===== -->
+  <section class="card" id="sSpin" hidden style="text-align:center">
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="art" data-art="spin" data-size="1600x400" hidden></div>
+    <h2>หมุนเลย!</h2>
+    <p class="lead" style="margin-bottom:12px">กดได้ครั้งเดียว ขอให้โชคดีนะ</p>
+    <div class="wheelbox">
+      <svg class="pin" id="pin" viewBox="0 0 44 58" aria-hidden="true"><path d="M22 56C10 38 4 30 4 20a18 18 0 0136 0c0 10-6 18-18 36z" fill="#ff7fa8" stroke="#fff" stroke-width="4"/><circle cx="22" cy="20" r="7" fill="#fff"/></svg>
+      <canvas id="wheel" width="860" height="860"></canvas>
+      <div class="hub"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#ff7fa8"><ellipse cx="32" cy="42" rx="13" ry="11"/><ellipse cx="14" cy="27" rx="6" ry="8"/><ellipse cx="50" cy="27" rx="6" ry="8"/><ellipse cx="24" cy="14" rx="6" ry="8"/><ellipse cx="40" cy="14" rx="6" ry="8"/></g></svg></div>
+    </div>
+    <div class="err" id="spinErr"></div>
+    <button class="main" id="spin">หมุนวงล้อ</button>
+  </section>
+
+  <!-- ===== ได้รางวัล ===== -->
+  <section class="card result" id="sWin" hidden>
+    <div class="bubbles" id="bub"></div>
+    <div class="art" data-art="win" data-size="1600x900" hidden></div>
+    <p class="sub">เย้! ยินดีด้วยนะ คุณได้</p>
+    <div class="fun big" id="wPrize"></div>
+    <p class="sub" id="wDetail"></p>
+    <div class="coupon">
+      <div class="sub">โค้ดคูปอง</div>
+      <div class="code" id="wCode"></div>
+      <div class="qr" id="wQr"></div>
+      <div class="bc" id="wBc"></div>
+      <p style="margin:10px 0 0;font-size:15px">ใช้ได้ถึง <b id="wExp"></b></p>
+      <p style="margin:4px 0 0;font-size:15px;font-weight:700">ใช้ได้ทุกสาขาที่มีกรูมมิ่ง ใช้ได้ 1 ครั้ง</p>
+    </div>
+    <p style="margin:0 0 6px;font-weight:700">คูปองเก็บไว้กับเลขสมาชิก <span id="wMember"></span> แล้ว</p>
+    <p class="sub" style="font-weight:400">มาใช้บริการครั้งหน้า แค่บอกเลขสมาชิกกับพนักงาน หรือแคปหน้าจอนี้เก็บไว้ก็ได้</p>
+    <dl class="read" style="text-align:start;font-size:15px">
+      <dt>สาขา</dt><dd id="wBranch"></dd><dt>เบอร์มือถือ</dt><dd id="wPhone"></dd><dt>ใบเสร็จ</dt><dd id="wReceipt"></dd><dt>เวลาที่หมุน</dt><dd id="wTime"></dd>
+    </dl>
+    <button class="main" id="next1" style="margin-top:12px">เสร็จแล้ว</button>
+  </section>
+
+  <!-- ===== ไม่ได้รางวัล ===== -->
+  <section class="card result" id="sLose" hidden>
+    <div class="art" data-art="lose" data-size="1600x900" hidden></div>
+    <svg id="loseSvg" viewBox="0 0 200 140" style="width:220px;margin:0 auto 6px;display:block" aria-hidden="true">
+      <path d="M58 56l6-32 20 22zM112 56l-6-32-20 22z" fill="#8a8fa6"/><ellipse cx="85" cy="78" rx="38" ry="34" fill="#a9aec4"/>
+      <path d="M68 74q6-6 12 0M90 74q6-6 12 0" stroke="#173148" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M80 88l5 4 5-4" fill="#ff7fa8"/>
+      <ellipse cx="150" cy="92" rx="30" ry="28" fill="#f4c27a"/><ellipse cx="126" cy="88" rx="9" ry="18" fill="#b9793f"/><ellipse cx="174" cy="88" rx="9" ry="18" fill="#b9793f"/>
+      <circle cx="141" cy="88" r="4" fill="#173148"/><circle cx="159" cy="88" r="4" fill="#173148"/><ellipse cx="150" cy="99" rx="6" ry="4" fill="#173148"/>
+      <path d="M150 103v6" stroke="#173148" stroke-width="3" stroke-linecap="round"/><ellipse cx="150" cy="114" rx="6" ry="5" fill="#ff7fa8"/>
+    </svg>
+    <div class="fun big" style="color:var(--blue)">ไว้โอกาสหน้านะ</div>
+    <p class="sub" style="margin:8px 0 18px">ครั้งนี้ยังไม่ได้รางวัล ช้อปครั้งหน้ามาลุ้นใหม่ได้เลย</p>
+    <button class="main alt" id="next2">ตกลง</button>
+  </section>
+
+  <p class="foot">v3: ใบเสร็จ คูปอง และรายชื่อพนักงานเก็บในฐานข้อมูลกลาง (Firebase) ใช้ร่วมกันทุกสาขา ต้องต่ออินเทอร์เน็ตถึงจะหมุนได้ รางวัลและโอกาสยังเป็นค่าตัวอย่าง</p>
+</main>
+
+<script src="js/tesseract.min.js"></script>
+<script src="js/qrcode.js"></script>
+<script>
+{
+/* ======================= ตั้งค่าทั้งหมดแก้ที่นี่ ======================= */
+const CONFIG = {
+  // รางวัล: weight = น้ำหนักโอกาส (ค่าตัวอย่าง: ไว้โอกาสหน้า 3 ส่วน รางวัลละ 1 ส่วน = ไม่ได้รางวัลประมาณครึ่งหนึ่ง)
+  // ean13 = บาร์โค้ด EAN-13 ให้แคชเชียร์สแกนตัดสต็อกที่ POS (ตอนนี้เป็นรหัสตัวอย่าง ให้เปลี่ยนเป็นรหัสจริงจากหลังบ้าน)
+  prizes: {
+    discount: { name: 'ส่วนลดกรูมมิ่ง',     wheel: ['ส่วนลด', 'กรูมมิ่ง'],   detail: '',                    weight: 1, color: '#ffd23f', text: '#173148', ean13: '2001000000012' },
+    trim:     { name: 'ไถเท้า ท้อง ก้น ฟรี', wheel: ['ไถเท้า', 'ท้อง ก้น'],  detail: '',                    weight: 1, color: '#1f8fd6', text: '#ffffff', ean13: '2001000000029' },
+    bath:     { name: 'อาบน้ำฟรี',          wheel: ['อาบน้ำ', 'ฟรี'],       detail: 'มูลค่าไม่เกิน 500 บาท', weight: 1, color: '#ff7fa8', text: '#ffffff', ean13: '2001000000036' },
+    none:     { name: 'ไว้โอกาสหน้า',        wheel: ['ไว้โอกาส', 'หน้า'],     detail: '',                    weight: 3, color: '#ffffff', text: '#4f6b80', lose: true },
+  },
+  wheelOrder: ['discount', 'none', 'trim', 'none', 'bath', 'none'], // ลำดับช่องบนวงล้อ
+  // สาขา: name = ชื่อที่แสดง (ชั่วคราว), onReceipt = ชื่อสาขาที่พิมพ์บนใบเสร็จ ใช้เช็กว่าใบเสร็จตรงสาขาของเครื่อง (ว่างไว้ = ยังไม่เช็ก)
+  branches: [
+    { name: 'สาขา 1', onReceipt: 'ParadisePark' },
+    { name: 'สาขา 2', onReceipt: '' }, { name: 'สาขา 3', onReceipt: '' }, { name: 'สาขา 4', onReceipt: '' },
+    { name: 'สาขา 5', onReceipt: '' }, { name: 'สาขา 6', onReceipt: '' }, { name: 'สาขา 7', onReceipt: '' },
+  ],
+  managerPin: '582901',          // PIN ผู้จัดการ (ค่าตัวอย่าง เปลี่ยนก่อนใช้จริง) ใช้เพิ่ม/ลบพนักงาน และตั้งสาขา
+  // อาร์ตเวิร์ก: ใส่ชื่อไฟล์รูปที่วางไว้ในโฟลเดอร์ art/ เช่น 'art/start.jpg' (ว่างไว้ = ยังไม่มีรูป)
+  // ขนาด (JPEG): header 2048x400, start 2048x1152, scan 1600x600, phone 1600x600, staff 1600x400, spin 1600x400, win 1600x900, lose 1600x900, menu 1600x400
+  art: { header: '', start: '', scan: '', phone: '', staff: '', spin: '', win: '', lose: '', menu: '', showSlots: true },
+  couponDays: 30,                 // คูปองใช้ได้กี่วัน (ค่าตัวอย่าง)
+  rules: {
+    receiptOnce: true,            // ใบเสร็จ 1 ใบ หมุนได้ครั้งเดียว (เช็กกับฐานข้อมูลกลาง)
+    memberOncePerDay: true,       // บัตร VIP 1 ใบ หมุนได้วันละครั้ง (เช็กกับฐานข้อมูลกลาง)
+    receiptMustBeToday: true,     // ต้องเป็นใบเสร็จของวันนี้
+    branchMustMatch: true,        // ชื่อสาขาบนใบเสร็จต้องตรงกับสาขาของเครื่อง
+    pinTriesBeforeLock: 5,        // ใส่ PIN ผิดกี่ครั้งแล้วล็อก 1 นาที
+    minTotal: 0,                  // ยอดขั้นต่ำ (บาท) 0 = ไม่กำหนด
+  },
+  memberPattern: /^\d{3}-\d{5}$/, // เลขบัตร VIP: เลข 3 หลัก ขีด เลข 5 หลัก เช่น 138-12747 (ต้องเป็นสมาชิกเท่านั้น)
+};
+/* =================================================================== */
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('gw3_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('gw3_' + k, JSON.stringify(v)); } catch {} }
+};
+const pad2 = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+const toDate = v => v && typeof v.toDate === 'function' ? v.toDate() : new Date(v);
+const thDate = d => toDate(d).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+const thTime = d => { d = toDate(d); return thDate(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+const baht = n => n == null ? 'อ่านไม่ได้' : n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' บาท';
+// แปลงเลขไทย/เลขเต็มความกว้างเป็นเลขอารบิก แล้วตัดช่องว่างทิ้ง
+const toAscii = s => String(s || '').replace(/[\u0E50-\u0E59]/g, c => String(c.charCodeAt(0) - 0x0E50)).replace(/[\uFF10-\uFF19]/g, c => String(c.charCodeAt(0) - 0xFF10)).replace(/\s/g, '');
+const normMember = x => { const v = toAscii(x); return /^\d{8}$/.test(v) ? v.slice(0, 3) + '-' + v.slice(3) : v; };
+const mask4 = p => '••••' + String(p || '').slice(-4);
+const branch = () => store.get('branch', null);
+const BR = CONFIG.branches.map(b => b.name);
+const branchNo = () => BR.indexOf(branch()) + 1;
+const squash = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/* ---------------- ฐานข้อมูลกลาง (Firebase) ---------------- */
+let FBres, FBrej;
+const FBP = new Promise((res, rej) => { FBres = res; FBrej = rej; });
+FBP.catch(() => {});
+window.__fbOk = api => { FBres(api); setNet(true); };
+window.__fbFail = e => { console.error(e); FBrej(e); setNet(false); };
+function setNet(ok){ const n = $('net'); n.textContent = ok ? 'ออนไลน์' : 'ออฟไลน์'; n.className = 'net ' + (ok ? 'ok' : 'bad'); }
+addEventListener('online', () => FBP.then(() => setNet(true), () => {}));
+addEventListener('offline', () => setNet(false));
+const NETERR = 'เชื่อมต่อฐานข้อมูลไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่';
+function timeout(p, ms = 12000){ return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT')), ms))]); }
+async function fb(){ if (!navigator.onLine) throw new Error('OFFLINE'); return timeout(FBP); }
+
+let S = {};
+const screens = ['sPin','sStaff','sStart','sScan','sSpin','sWin','sLose'];
+function show(id){ screens.forEach(s => $(s).hidden = s !== id); scrollTo(0, 0); }
+function paintBranch(){ $('branchTag').textContent = branch() || 'ยังไม่ได้ตั้งสาขา'; }
+
+/* ---------------- เสียง (สร้างเองด้วย Web Audio) ---------------- */
+let AC = null, muted = store.get('muted', false);
+function audio(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } return AC; }
+function tone(freq, t0, dur, type = 'sine', vol = .2){
+  if (!AC || muted) return;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+}
+const tick = () => { if (AC) { const t = AC.currentTime; tone(2100, t, .035, 'square', .09); tone(900, t, .03, 'triangle', .07); } };
+function cheer(){ if (!AC) return; const t = AC.currentTime; [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * .09, .32, 'triangle', .22)); [1568, 2093].forEach((f, i) => tone(f, t + .5 + i * .07, .4, 'sine', .12)); }
+function aww(){ if (!AC) return; const t = AC.currentTime; tone(523, t, .3, 'sine', .14); tone(440, t + .25, .45, 'sine', .12); }
+const ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function paintMute(){ $('mute').innerHTML = muted ? ICON_OFF : ICON_ON; $('mute').setAttribute('aria-label', muted ? 'เปิดเสียง' : 'ปิดเสียง'); }
+$('mute').onclick = () => { muted = !muted; store.set('muted', muted); paintMute(); if (!muted) { audio(); tick(); } };
+
+/* ---------------- วงล้อ ---------------- */
+const SEG = CONFIG.wheelOrder.map(k => ({ key: k, ...CONFIG.prizes[k] }));
+const SA = 360 / SEG.length;
+function drawWheel(){
+  const cv = $('wheel'), c = cv.getContext('2d'), w = cv.width, r = w / 2, a = 2 * Math.PI / SEG.length;
+  c.clearRect(0, 0, w, w);
+  c.beginPath(); c.arc(r, r, r - 4, 0, 2 * Math.PI); c.fillStyle = '#0f5f99'; c.fill();
+  SEG.forEach((p, i) => {
+    const s = -Math.PI / 2 - a / 2 + i * a;
+    c.beginPath(); c.moveTo(r, r); c.arc(r, r, r - 26, s, s + a); c.closePath();
+    c.fillStyle = p.color; c.fill(); c.lineWidth = 5; c.strokeStyle = '#0f5f99'; c.stroke();
+    c.save(); c.translate(r, r); c.rotate(s + a / 2);
+    c.fillStyle = p.text; c.textAlign = 'right'; c.textBaseline = 'middle';
+    c.font = '700 ' + Math.round(w / 17) + 'px Mali, Sarabun, sans-serif';
+    c.fillText(p.wheel[0], r - 60, -w / 34); c.fillText(p.wheel[1], r - 60, w / 34);
+    c.restore();
+  });
+  for (let i = 0; i < SEG.length * 2; i++) {
+    const t = i * Math.PI / SEG.length - Math.PI / 2 - a / 2;
+    c.beginPath(); c.arc(r + Math.cos(t) * (r - 14), r + Math.sin(t) * (r - 14), 7, 0, 2 * Math.PI); c.fillStyle = i % 2 ? '#ffd23f' : '#fff'; c.fill();
+  }
+}
+let angle = 0;
+function pick(){
+  const keys = Object.keys(CONFIG.prizes), tot = keys.reduce((t, k) => t + CONFIG.prizes[k].weight, 0);
+  let x = Math.random() * tot;
+  for (const k of keys) if ((x -= CONFIG.prizes[k].weight) < 0) return k;
+  return keys[0];
+}
+function spinTo(key, done){
+  const idx = SEG.map((s, i) => s.key === key ? i : -1).filter(i => i >= 0);
+  const i = idx[Math.floor(Math.random() * idx.length)];
+  const jitter = (Math.random() - 0.5) * SA * 0.7;
+  const start = angle, target = start + 360 * 7 + ((360 - i * SA - jitter - (start % 360)) % 360 + 360) % 360;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, dur = reduce ? 400 : 6500;
+  const t0 = performance.now(); let lastSeg = Math.floor((start + SA / 2) / SA);
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  const frame = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    angle = start + (target - start) * ease(t);
+    $('wheel').style.transform = 'rotate(' + angle + 'deg)';
+    const seg = Math.floor((angle + SA / 2) / SA);
+    if (seg !== lastSeg) { lastSeg = seg; tick(); const p = $('pin'); p.classList.remove('wob'); void p.offsetWidth; p.classList.add('wob'); }
+    if (t < 1) requestAnimationFrame(frame); else setTimeout(done, 450);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- OCR ---------------- */
+let workerP = null, progCb = null;
+function getWorker(){
+  if (!workerP) {
+    const abs = p => new URL(p, location.href).href;
+    workerP = Tesseract.createWorker('eng', 1, {
+      workerPath: abs('js/worker.min.js'), corePath: abs('core'), langPath: abs('lang'),
+      workerBlobURL: false, cacheMethod: 'none', logger: m => progCb && progCb(m),
+    }).catch(e => { workerP = null; throw e; });
+  }
+  return workerP;
+}
+function loadImg(file){
+  return new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = URL.createObjectURL(file); });
+}
+function toCanvas(img, deg){
+  const max = 1800, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+  const side = deg % 180 !== 0, cv = document.createElement('canvas');
+  cv.width = side ? h : w; cv.height = side ? w : h;
+  const c = cv.getContext('2d'); c.translate(cv.width / 2, cv.height / 2); c.rotate(deg * Math.PI / 180); c.drawImage(img, -w / 2, -h / 2, w, h);
+  const d = c.getImageData(0, 0, cv.width, cv.height), px = d.data;
+  for (let i = 0; i < px.length; i += 4) { let g = .299 * px[i] + .587 * px[i+1] + .114 * px[i+2]; g = Math.max(0, Math.min(255, (g - 120) * 1.5 + 128)); px[i] = px[i+1] = px[i+2] = g; }
+  c.putImageData(d, 0, 0); return cv;
+}
+const MONTHS = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+const fixd = s => s.toUpperCase().replace(/[OQD@]/g, '0').replace(/[IL!|]/g, '1').replace(/S/g, '5').replace(/B/g, '8').replace(/Z/g, '2').replace(/G/g, '6');
+function readDate(str){
+  const dm = str.match(/([0-9OIl]{1,2})\s?[-\/. ]\s?([A-Za-z]{3})[a-z]*\s?[-\/. ]\s?([0-9OIl]{2,4})/);
+  if (dm && MONTHS[dm[2].toLowerCase()] != null) { const d = +fixd(dm[1]); let y = +fixd(dm[3]); if (y < 100) y += 2000; if (y > 2400) y -= 543; if (d >= 1 && d <= 31) return new Date(y, MONTHS[dm[2].toLowerCase()], d); }
+  const n = str.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/);
+  if (n && +n[2] >= 1 && +n[2] <= 12) { let y = +n[3]; if (y < 100) y = y >= 50 ? 2500 + y - 543 : 2000 + y; else if (y > 2400) y -= 543; return new Date(y, +n[2] - 1, +n[1]); }
+  return null;
+}
+function parseReceipt(raw){
+  const t = raw.replace(/\r/g, ''), lines = t.split('\n');
+  let no = null;
+  const m = t.match(/P\s?[O0Q@]\s?[S5$]\s?([0-9OIl|]{1,2})\s?[-–—~_.=]\s?([0-9OQDIlSBZG@]{4,8})(?![0-9])/i);
+  if (m) no = 'POS' + fixd(m[1]) + '-' + fixd(m[2]);
+  const notExp = lines.filter(l => !/expir|exp\.?\s*date/i.test(l)).join('\n');
+  const date = readDate(notExp);
+  let member = null, cardExp = null;
+  const vm = t.match(/V\s?[I1l]\s?P\s*C\s?a\s?r\s?d[^0-9\n]{0,6}([0-9OIlSBZG]{3,4})\s?[-–—~_.=]\s?([0-9OIlSBZG]{5})(?![0-9])/i);
+  if (vm) member = fixd(vm[1]).slice(-3) + '-' + fixd(vm[2]);
+  const el = lines.find(l => /expir/i.test(l));
+  if (el) cardExp = readDate(el);
+  let total = null; const amt = /(\d{1,3}(?:[,.]\d{3})*[.,]\d{2})(?!\d)/;
+  const find = re => { for (let i = 0; i < lines.length; i++) if (re.test(lines[i])) { const a = lines[i].match(amt) || (lines[i+1] || '').match(amt); if (a) return a[1]; } return null; };
+  const num = x => x ? +x.replace(/[.,](?=\d{3})/g, '').replace(',', '.') : null;
+  const c = [find(/pay\s?a?ble/i), find(/^(?!.*(sub|pay|qty|unit|desc)).*\btotal\b/i), find(/paid\s?by/i)].map(num).filter(x => x != null);
+  if (c.length) total = c.slice().sort((x, y) => c.filter(z => z === y).length - c.filter(z => z === x).length)[0];
+  return { no, date, total, member, cardExp };
+}
+async function runOcr(file){
+  $('rErr').textContent = ''; $('readBox').hidden = true; $('memberBox').hidden = true; $('phoneBox').hidden = true; $('retake').hidden = true; $('snap').hidden = true; $('snapCam').hidden = true; $('camTip').hidden = true;
+  $('prev').src = URL.createObjectURL(file); $('prev').hidden = false;
+  $('ocrBox').hidden = false; $('barFill').style.width = '4%'; $('ocrMsg').textContent = 'กำลังเตรียมตัวอ่าน (ครั้งแรกช้าหน่อย)';
+  try {
+    const img = await loadImg(file);
+    const order = img.naturalWidth > img.naturalHeight ? [90, 270, 0, 180] : [0, 90, 270, 180];
+    const w = await getWorker();
+    let best = { no: null, date: null, total: null, raw: '' }, score = -1;
+    for (let k = 0; k < order.length; k++) {
+      progCb = m => { if (m.status === 'recognizing text') { $('barFill').style.width = (10 + (k + m.progress) / order.length * 90) + '%'; } };
+      $('ocrMsg').textContent = k === 0 ? 'กำลังอ่านใบเสร็จ...' : 'กำลังหมุนรูปแล้วอ่านอีกรอบ...';
+      const { data } = await w.recognize(toCanvas(img, order[k]));
+      const r = parseReceipt(data.text || ''); r.raw = data.text || ''; const sc = (r.no ? 4 : 0) + (r.date ? 1 : 0) + (r.total != null ? 1 : 0);
+      if (sc > score) { best = r; score = sc; }
+      if (r.no && (r.date || r.total != null)) break;
+    }
+    progCb = null; $('barFill').style.width = '100%';
+    $('ocrBox').hidden = true; $('readBox').hidden = false; $('retake').hidden = false;
+    $('rNo').textContent = best.no || 'อ่านไม่ได้'; $('rDate').textContent = best.date ? thDate(best.date) : 'อ่านไม่ได้'; $('rTotal').textContent = baht(best.total);
+    const want = (CONFIG.branches[branchNo() - 1] || {}).onReceipt;
+    let err = '';
+    if (!best.no) err = 'อ่านเลขที่ใบเสร็จไม่ได้ ลองถ่ายใหม่ให้เห็นบรรทัด Receipt ชัดๆ อย่าให้นิ้วบัง';
+    else if (CONFIG.rules.receiptMustBeToday && (!best.date || dayKey(best.date) !== dayKey())) err = best.date ? 'ใช้ได้เฉพาะใบเสร็จของวันนี้' : 'อ่านวันที่ไม่ได้ ลองถ่ายใหม่ให้เห็นบรรทัด Date ชัดๆ';
+    else if (CONFIG.rules.branchMustMatch && want && !squash(best.raw).includes(squash(want))) err = 'ใบเสร็จนี้ไม่ใช่ของ' + branch() + ' หรืออ่านชื่อสาขาไม่ได้ ลองถ่ายใหม่ให้เห็นหัวใบเสร็จ';
+    else if (CONFIG.rules.minTotal > 0 && !(best.total >= CONFIG.rules.minTotal)) err = 'ยอดซื้อต้องตั้งแต่ ' + CONFIG.rules.minTotal + ' บาทขึ้นไป';
+    S.ocrMember = best.member; S.cardExp = best.cardExp;
+    await acceptReceipt(best.no, best.date, best.total, err);
+  } catch (e) {
+    console.error(e); progCb = null;
+    $('ocrBox').hidden = true; $('retake').hidden = false;
+    $('rErr').textContent = 'อ่านรูปไม่สำเร็จ ลองถ่ายใหม่อีกครั้งนะ'; $('ovBtn').hidden = false;
+  }
+}
+// เช็กกับฐานข้อมูลกลางว่าใบเสร็จนี้เคยหมุนแล้วหรือยัง: true = เคยแล้ว
+async function receiptUsed(no){
+  const F = await fb();
+  const snap = await timeout(F.getDocFromServer(F.doc(F.db, 'receipts', no)));
+  return snap.exists();
+}
+async function acceptReceipt(no, date, total, err){
+  if (!err && CONFIG.rules.receiptOnce) {
+    try { if (await receiptUsed(no)) err = 'ใบเสร็จนี้ลุ้นไปแล้ว ใช้ซ้ำไม่ได้นะ'; }
+    catch (e) { console.error(e); err = NETERR; }
+  }
+  $('rErr').textContent = err; $('ovBtn').hidden = !err || /ลุ้นไปแล้ว|เชื่อมต่อ/.test(err);
+  if (err) { S.receipt = null; if (err === NETERR) $('retake').hidden = false; return false; }
+  S.receipt = no; S.rdate = date; S.total = total;
+  $('readBox').hidden = false; $('rNo').textContent = no; $('rDate').textContent = date ? thDate(date) : '-'; $('rTotal').textContent = baht(total);
+  $('phoneBox').hidden = false; $('memberBox').hidden = true; $('artScan').hidden = true;
+  $('st2').classList.add('on'); $('scanTitle').textContent = 'อ่านใบเสร็จได้แล้ว'; $('scanLead').textContent = 'กรอกเบอร์มือถือของคุณ แล้วให้พนักงานยืนยันบัตร VIP';
+  paintPad();
+  if (S.ocrMember) {
+    $('member').value = S.ocrMember; $('mHead').textContent = 'สำหรับพนักงาน: ตรวจเลขบัตร VIP แล้วใส่ PIN';
+    $('mNote').textContent = 'อ่านจากบรรทัด VIP Card บนใบเสร็จ' + (S.cardExp && S.cardExp < new Date(new Date().toDateString()) ? ' · บัตรสมาชิกหมดอายุแล้ว (' + thDate(S.cardExp) + ')' : '');
+  } else {
+    $('member').value = ''; $('mHead').textContent = 'สำหรับพนักงาน: กรอกเลขบัตร VIP ของลูกค้า'; $('mNote').textContent = 'ใบเสร็จนี้ไม่มีเลขบัตร VIP ให้พนักงานกรอกเอง (ต้องเป็นสมาชิกเท่านั้น)';
+  }
+  return true;
+}
+
+/* ---------------- PIN พนักงาน ---------------- */
+async function hashPin(pin){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gw2|' + pin));
+  return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+}
+// คืน { who: {name, mgr} } ถ้าถูก หรือ { err } ถ้าผิด (รายชื่อพนักงานอยู่ในฐานข้อมูลกลาง ใช้ได้ทุกสาขา)
+async function checkPin(v){
+  const lock = store.get('pinLock', { fails: 0, until: 0 });
+  if (Date.now() < lock.until) return { err: 'ใส่ PIN ผิดหลายครั้ง รอ 1 นาทีแล้วลองใหม่' };
+  v = toAscii(v);
+  let who = null;
+  if (v && v === CONFIG.managerPin) who = { name: 'ผู้จัดการ', mgr: true };
+  else if (/^\d{4,6}$/.test(v)) {
+    try {
+      const F = await fb(), h = await hashPin(v);
+      const qs = await timeout(F.getDocsFromServer(F.query(F.collection(F.db, 'staff'), F.where('h', '==', h))));
+      if (!qs.empty) who = { name: qs.docs[0].data().name, mgr: false };
+    } catch (e) { console.error(e); return { err: NETERR }; }
+  }
+  if (who) { store.set('pinLock', { fails: 0, until: 0 }); return { who }; }
+  lock.fails++; if (lock.fails >= CONFIG.rules.pinTriesBeforeLock) { lock.fails = 0; lock.until = Date.now() + 60000; }
+  store.set('pinLock', lock);
+  return { err: 'PIN ไม่ถูกต้อง' };
+}
+function weakPin(p){
+  if (!/^\d{4,6}$/.test(p)) return 'PIN ต้องเป็นตัวเลข 4–6 หลัก';
+  if (/^(\d)\1+$/.test(p)) return 'ห้ามใช้เลขซ้ำกันทั้งหมด';
+  const up = '01234567890123', down = '98765432109876';
+  if (up.includes(p) || down.includes(p)) return 'ห้ามใช้เลขเรียง เช่น 1234 หรือ 4321';
+  if (/^(\d\d)\1+$/.test(p) || /^(\d{3})\1$/.test(p)) return 'ห้ามใช้เลขที่ซ้ำเป็นชุด เช่น 1212';
+  if (p === CONFIG.managerPin) return 'ห้ามใช้ PIN เดียวกับผู้จัดการ';
+  if (['2580','0852','1379','1470','1004','6969','1122','2468','1357','5683'].includes(p) || (p.length === 4 && +p >= 1950 && +p <= 2030) || (p.length === 4 && +p >= 2493 && +p <= 2573)) return 'PIN นี้เดาง่ายเกินไป (เช่นปีเกิด) เลือกใหม่';
+  return '';
+}
+$('ovBtn').onclick = () => { $('ovBox').hidden = false; $('ovBtn').hidden = true; $('ovNo').value = ''; $('ovTotal').value = ''; $('ovPin').value = ''; $('ovErr').textContent = ''; };
+$('ovOk').onclick = async () => {
+  const pc = await checkPin($('ovPin').value); if (pc.err) { $('ovErr').textContent = pc.err; return; }
+  const no = $('ovNo').value.trim().toUpperCase().replace(/\s/g, '');
+  if (!/^POS\d{1,2}-\d{4,8}$/.test(no)) { $('ovErr').textContent = 'เลขที่ใบเสร็จต้องเป็นแบบ POS1-361323'; return; }
+  const tot = parseFloat($('ovTotal').value.replace(/,/g, ''));
+  S.ocrMember = null; S.cardExp = null;
+  if (await acceptReceipt(no, new Date(), isNaN(tot) ? null : tot, '')) { $('ovBox').hidden = true; S.override = pc.who.name; }
+  else $('ovErr').textContent = $('rErr').textContent;
+};
+
+/* ---------------- บาร์โค้ด EAN-13 / QR ---------------- */
+const EAN_L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const EAN_P = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const eanCheck = s12 => { let t = 0; for (let i = 0; i < 12; i++) t += +s12[i] * (i % 2 ? 3 : 1); return String((10 - t % 10) % 10); };
+function eanSvg(code){
+  code = String(code || '');
+  if (!/^\d{13}$/.test(code) || eanCheck(code.slice(0, 12)) !== code[12]) return '';
+  const R = d => EAN_L[d].replace(/./g, c => c === '0' ? '1' : '0'), G = d => R(d).split('').reverse().join('');
+  const par = EAN_P[+code[0]];
+  let bits = '101';
+  for (let i = 1; i <= 6; i++) bits += par[i - 1] === 'L' ? EAN_L[+code[i]] : G(+code[i]);
+  bits += '01010';
+  for (let i = 7; i <= 12; i++) bits += R(+code[i]);
+  bits += '101';
+  const q = 11, W = bits.length + q * 2, H = 70, guard = i => i < 3 || (i >= 45 && i < 50) || i >= 92;
+  let bars = '';
+  for (let i = 0; i < bits.length; i++) if (bits[i] === '1') bars += '<rect x="' + (q + i) + '" y="4" width="1" height="' + (guard(i) ? 58 : 52) + '"/>';
+  const tx = (x, s) => '<text x="' + x + '" y="67" font-size="9" text-anchor="middle" font-family="monospace">' + s + '</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" shape-rendering="crispEdges" role="img" aria-label="บาร์โค้ด ' + code + '"><rect width="' + W + '" height="' + H + '" fill="#fff"/><g fill="#000">' + bars + tx(q - 5, code[0]) + tx(q + 24, code.slice(1, 7)) + tx(q + 71, code.slice(7)) + '</g></svg>';
+}
+const eanBlock = code => { const s = eanSvg(code); return s ? s + '<p>สแกนที่เครื่อง POS เพื่อตัดสต็อกรางวัล</p>' : ''; };
+const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newCode = () => 'G' + (branchNo() || 0) + '-' + Array.from(crypto.getRandomValues(new Uint32Array(6)), x => ALPH[x % ALPH.length]).join('');
+function qrSvg(text){ try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch { return ''; } }
+
+/* ---------------- ขั้นตอนลูกค้า ---------------- */
+function resetFlow(){
+  S = { receipt: null, rdate: null, total: null, member: '', override: '', spun: false, ocrMember: null, cardExp: null, memberSrc: '', by: '', phone: '' };
+  $('photo').value = ''; $('photoCam').value = ''; $('snapCam').hidden = false; $('camTip').hidden = false; $('prev').hidden = true; $('ocrBox').hidden = true; $('readBox').hidden = true; $('memberBox').hidden = true;
+  $('rErr').textContent = ''; $('mErr').textContent = ''; $('spinErr').textContent = ''; $('retake').hidden = true; $('snap').hidden = false; $('member').value = ''; $('cPhone').value = ''; $('pErr').textContent = ''; $('phoneBox').hidden = true; $('mPhoneShow').textContent = ''; paintPad(); $('mPin').value = '';
+  $('st2').classList.remove('on'); $('scanTitle').textContent = 'ถ่ายรูปใบเสร็จ'; $('scanLead').textContent = 'ให้เห็นเลขที่ใบเสร็จ วันที่ และยอดรวมชัดๆ ถ่ายแนวตั้งหรือแนวนอนก็ได้';
+  paintArt(); $('spin').disabled = false; $('bub').textContent = ''; $('ovBtn').hidden = true; $('ovBox').hidden = true;
+  if (branch()) show('sStart'); else openPin();
+}
+$('go').onclick = () => { show('sScan'); getWorker().catch(() => {}); };
+$('snap').onclick = $('retake').onclick = () => $('photo').click();
+$('snapCam').onclick = () => $('photoCam').click();
+$('photo').onchange = $('photoCam').onchange = e => { const f = e.target.files[0]; if (f) runOcr(f); };
+$('cancel1').onclick = resetFlow;
+
+/* ลูกค้ากดเบอร์มือถือเองบนแป้นตัวเลข (บังคับ ใช้ค้นหาคูปอง) */
+function paintPad(){
+  const v = $('cPhone').value, sh = $('cPhoneShow');
+  sh.classList.toggle('empty', !v);
+  sh.textContent = v ? [v.slice(0, 3), v.slice(3, 6), v.slice(6)].filter(Boolean).join('-') : 'แตะตัวเลขด้านล่าง';
+  $('pOk').disabled = !/^0\d{9}$/.test(v);
+}
+$('pad').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  let v = $('cPhone').value; const k = b.dataset.k;
+  if (k === 'del') v = v.slice(0, -1); else if (k === 'clr') v = ''; else if (v.length < 10) v += k;
+  $('cPhone').value = v; $('pErr').textContent = ''; paintPad();
+};
+$('pOk').onclick = () => {
+  const ph = toAscii($('cPhone').value).replace(/[-–.]/g, '');
+  if (!/^0\d{9}$/.test(ph)) { $('pErr').textContent = 'กรอกเบอร์มือถือ 10 หลัก ขึ้นต้นด้วย 0 นะ'; return; }
+  S.phone = ph; $('pErr').textContent = ''; $('phoneBox').hidden = true; $('memberBox').hidden = false;
+  $('mPhoneShow').textContent = 'เบอร์ลูกค้า: ' + mask4(ph);
+  $('scanLead').textContent = 'ให้พนักงานยืนยันเลขบัตร VIP แล้วไปหมุนกันเลย';
+};
+
+/* พนักงานยืนยันบัตร VIP + PIN แล้วเช็กกับฐานข้อมูลกลาง */
+$('mOk').onclick = async () => {
+  const btn = $('mOk'); if (btn.disabled) return;
+  const v = normMember($('member').value); $('member').value = v;
+  btn.disabled = true; $('mErr').textContent = 'กำลังตรวจสอบ…';
+  try {
+    const pc = await checkPin($('mPin').value);
+    let err = pc.err || '';
+    if (!err && !CONFIG.memberPattern.test(v)) err = 'ต้องเป็นสมาชิกเท่านั้น เลขบัตร VIP ต้องเป็นแบบ 138-12747';
+    else if (!err && !/^0\d{9}$/.test(S.phone || '')) err = 'ยังไม่มีเบอร์มือถือลูกค้า';
+    if (!err) {
+      try {
+        const F = await fb();
+        if (CONFIG.rules.memberOncePerDay) {
+          const qs = await timeout(F.getDocsFromServer(F.query(F.collection(F.db, 'receipts'), F.where('member', '==', v), F.where('day', '==', dayKey()))));
+          if (!qs.empty) err = 'บัตร VIP นี้ลุ้นไปแล้ววันนี้ พรุ่งนี้มาลุ้นใหม่นะ';
+        }
+        if (!err && CONFIG.rules.receiptOnce && await receiptUsed(S.receipt)) err = 'ใบเสร็จนี้ลุ้นไปแล้ว ใช้ซ้ำไม่ได้นะ';
+      } catch (e) { console.error(e); err = NETERR; }
+    }
+    $('mErr').textContent = err;
+    if (!err) { S.member = v; S.by = pc.who.name; S.memberSrc = v === S.ocrMember ? 'ocr' : 'staff'; $('mPin').value = ''; show('sSpin'); }
+  } finally { btn.disabled = false; }
+};
+
+/* หมุน: บันทึกลงฐานข้อมูลกลางให้สำเร็จก่อน แล้วค่อยหมุนวงล้อ */
+$('spin').onclick = async () => {
+  if (!S.receipt || !S.member || S.spun) return;
+  S.spun = true; audio(); $('spin').disabled = true; $('spinErr').textContent = 'กำลังบันทึก…';
+  const key = pick(), prize = CONFIG.prizes[key], now = new Date();
+  let cp = null;
+  if (!prize.lose) {
+    const exp = new Date(now); exp.setDate(exp.getDate() + CONFIG.couponDays);
+    cp = { code: newCode(), prize: key, name: prize.name, detail: prize.detail || '', ean13: prize.ean13 || '', member: S.member, phone: S.phone, receipt: S.receipt,
+           branch: branch(), by: S.by, created: now.toISOString(), expires: exp.toISOString(), redeemed: false };
+  }
+  const rec = { receipt: S.receipt, member: S.member, phone: S.phone, day: dayKey(now), time: now.toISOString(), branch: branch(), total: S.total,
+                rdate: S.rdate ? dayKey(S.rdate) : '', prize: prize.name, code: cp ? cp.code : '', by: S.by, staffOverride: S.override || '', memberSrc: S.memberSrc };
+  try {
+    const F = await fb();
+    rec.at = F.serverTimestamp(); if (cp) cp.createdAt = F.serverTimestamp();
+    await timeout(F.runTransaction(F.db, async tx => {
+      const rRef = F.doc(F.db, 'receipts', S.receipt);
+      if ((await tx.get(rRef)).exists()) throw new Error('USED');
+      tx.set(rRef, rec);
+      if (cp) tx.set(F.doc(F.db, 'coupons', cp.code), cp);
+    }), 15000);
+  } catch (e) {
+    console.error(e);
+    if (e.message === 'USED') { $('spinErr').textContent = 'ใบเสร็จนี้ลุ้นไปแล้ว ใช้ซ้ำไม่ได้นะ'; return; }
+    S.spun = false; $('spin').disabled = false;
+    $('spinErr').textContent = 'บันทึกลงระบบไม่สำเร็จ วงล้อยังไม่ได้หมุน เช็กอินเทอร์เน็ตแล้วกดอีกครั้ง';
+    return;
+  }
+  $('spinErr').textContent = '';
+  spinTo(key, () => {
+    if (prize.lose) { aww(); show('sLose'); return; }
+    cheer();
+    $('wPrize').textContent = prize.name; $('wDetail').textContent = prize.detail; $('wDetail').hidden = !prize.detail;
+    $('wCode').textContent = cp.code; $('wQr').innerHTML = qrSvg(cp.code); $('wBc').innerHTML = eanBlock(cp.ean13); $('wBc').hidden = !cp.ean13; $('wExp').textContent = thDate(cp.expires);
+    $('wMember').textContent = mask4(S.member); $('wPhone').textContent = mask4(S.phone); $('wBranch').textContent = branch(); $('wReceipt').textContent = S.receipt; $('wTime').textContent = thTime(now);
+    $('bub').innerHTML = Array.from({ length: 14 }, () => { const s = 14 + Math.random() * 30; return '<span style="left:' + (Math.random() * 95) + '%;width:' + s + 'px;height:' + s + 'px;animation-delay:' + (Math.random() * 2.5).toFixed(2) + 's"></span>'; }).join('');
+    show('sWin');
+  });
+};
+$('next1').onclick = $('next2').onclick = resetFlow;
+
+/* ---------------- เมนูพนักงาน ---------------- */
+function openPin(){ $('pinIn').value = ''; $('pinErr').textContent = ''; $('pinBack').hidden = !branch(); show('sPin'); }
+$('gear').onclick = openPin;
+let ME = null;
+$('pinOk').onclick = async () => {
+  $('pinErr').textContent = 'กำลังตรวจสอบ…';
+  const pc = await checkPin($('pinIn').value);
+  if (pc.err) { $('pinErr').textContent = pc.err; return; }
+  $('pinErr').textContent = '';
+  ME = pc.who; $('pinIn').value = '';
+  openStaff(branch() ? 'C' : (ME.mgr ? 'S' : 'C'));
+};
+$('pinBack').onclick = () => branch() ? show('sStart') : openPin();
+$('staffBack').onclick = () => { ME = null; resetFlow(); };
+$('branchSel').innerHTML = BR.map(() => '<option></option>').join('');
+[...$('branchSel').options].forEach((o, i) => { o.textContent = o.value = BR[i]; });
+function tab(which){
+  if (which !== 'C' && !(ME && ME.mgr)) which = 'C';
+  [['C','tabC','paneC'],['S','tabS','paneS'],['P','tabP','paneP']].forEach(([k, t, p]) => { $(t).setAttribute('aria-selected', which === k); $(p).hidden = which !== k; });
+  if (which === 'S') paintSettings();
+  if (which === 'P') paintStaff();
+}
+$('tabC').onclick = () => tab('C'); $('tabS').onclick = () => tab('S'); $('tabP').onclick = () => tab('P');
+function openStaff(which){
+  setFMode('phone');
+  $('tabS').hidden = $('tabP').hidden = !(ME && ME.mgr);
+  $('whoTag').textContent = 'เข้าใช้โดย ' + (ME ? ME.name : '-') + (branch() ? '' : ' · ยังไม่ได้ตั้งสาขา ให้ผู้จัดการตั้งก่อน');
+  show('sStaff'); tab(which);
+}
+const msg = (box, text, cls = 'sub') => { const p = document.createElement('p'); p.className = cls; p.textContent = text; box.append(p); };
+async function paintStaff(){
+  const box = $('staffList'); box.textContent = ''; msg(box, 'กำลังโหลด…');
+  let docs;
+  try { const F = await fb(); docs = (await timeout(F.getDocsFromServer(F.collection(F.db, 'staff')))).docs; }
+  catch (e) { console.error(e); box.textContent = ''; msg(box, NETERR, 'err'); return; }
+  box.textContent = '';
+  if (!docs.length) msg(box, 'ยังไม่มีพนักงานในระบบ');
+  docs.forEach(ds => {
+    const st = ds.data(), d = document.createElement('div'); d.className = 'cp';
+    const b = document.createElement('b'); b.textContent = st.name;
+    const m = document.createElement('div'); m.className = 'meta'; m.textContent = 'เพิ่มเมื่อ ' + thDate(st.added) + (st.branch ? ' · ' + st.branch : '');
+    const btn = document.createElement('button'); btn.textContent = 'ลบพนักงานคนนี้'; btn.style.background = '#e0434f';
+    btn.onclick = async () => {
+      if (!btn.dataset.sure) { btn.dataset.sure = 1; btn.textContent = 'กดอีกครั้งเพื่อยืนยันการลบ'; return; }
+      try { const F = await fb(); await timeout(F.deleteDoc(F.doc(F.db, 'staff', ds.id))); paintStaff(); }
+      catch (e) { console.error(e); btn.textContent = 'ลบไม่สำเร็จ ลองใหม่'; delete btn.dataset.sure; }
+    };
+    d.append(b, m, btn); box.append(d);
+  });
+}
+$('stAdd').onclick = async () => {
+  if (!(ME && ME.mgr)) return;
+  const name = $('stName').value.trim(), pin = toAscii($('stPin').value);
+  let err = !name ? 'ใส่ชื่อพนักงาน' : weakPin(pin);
+  $('stErr').textContent = err || 'กำลังบันทึก…';
+  if (err) return;
+  try {
+    const F = await fb(), h = await hashPin(pin);
+    const all = (await timeout(F.getDocsFromServer(F.collection(F.db, 'staff')))).docs.map(d => d.data());
+    if (all.some(x => x.name === name)) err = 'มีชื่อนี้แล้ว';
+    else if (all.some(x => x.h === h)) err = 'PIN นี้มีคนใช้แล้ว เลือก PIN อื่น';
+    else await timeout(F.addDoc(F.collection(F.db, 'staff'), { name, h, added: new Date().toISOString(), branch: branch() || '' }));
+  } catch (e) { console.error(e); err = NETERR; }
+  $('stErr').textContent = err;
+  if (!err) { $('stName').value = ''; $('stPin').value = ''; paintStaff(); }
+};
+async function paintSettings(){
+  $('branchSel').value = branch() || BR[0];
+  const h = $('hist'); h.textContent = ''; $('todayCount').textContent = '';
+  if (!branch()) { msg(h, 'ยังไม่ได้ตั้งสาขา'); return; }
+  msg(h, 'กำลังโหลด…');
+  let t;
+  try { const F = await fb(); t = (await timeout(F.getDocsFromServer(F.query(F.collection(F.db, 'receipts'), F.where('day', '==', dayKey()), F.where('branch', '==', branch()))))).docs.map(d => d.data()); }
+  catch (e) { console.error(e); h.textContent = ''; msg(h, NETERR, 'err'); return; }
+  h.textContent = '';
+  t.sort((a, b) => (b.time || '').localeCompare(a.time || ''));
+  $('todayCount').textContent = '(' + t.length + ' ครั้ง)';
+  t.forEach(x => { const r = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = new Date(x.time).toTimeString().slice(0, 5); b.textContent = (x.staffOverride ? '[ยืนยันใบเสร็จแทน: ' + x.staffOverride + '] ' : '') + (x.memberSrc === 'staff' ? '[กรอกเลขบัตรเอง] ' : '') + (x.by ? 'โดย ' + x.by + ' · ' : '') + x.prize + ' · VIP ' + mask4(x.member) + (x.phone ? ' · โทร ' + mask4(x.phone) : '') + ' · ' + x.receipt + (x.code ? ' · ' + x.code : ''); r.append(a, b); h.append(r); });
+  if (!t.length) msg(h, 'ยังไม่มี');
+}
+$('saveBranch').onclick = () => { if (!(ME && ME.mgr)) return; store.set('branch', $('branchSel').value); paintBranch(); resetFlow(); };
+
+/* ---------------- ค้นหาและใช้คูปอง (ทุกสาขา) ---------------- */
+let fMode = 'phone';
+function paintF(){
+  const v = $('fVal').value, sh = $('fShow');
+  const fmt = fMode === 'phone' ? [v.slice(0, 3), v.slice(3, 6), v.slice(6)].filter(Boolean).join('-') : (v.length > 3 ? v.slice(0, 3) + '-' + v.slice(3) : v);
+  sh.classList.toggle('empty', !v);
+  sh.textContent = v ? fmt : (fMode === 'phone' ? 'แตะเบอร์มือถือด้านล่าง' : 'แตะเลขบัตร VIP ด้านล่าง');
+}
+function setFMode(m){
+  fMode = m;
+  [...$('fMode').children].forEach(b => b.setAttribute('aria-selected', b.dataset.m === m));
+  const usePad = m !== 'code';
+  $('fShow').hidden = $('fPad').hidden = !usePad; $('fCodeBox').hidden = usePad;
+  $('fVal').value = ''; $('find').value = ''; $('found').textContent = ''; paintF();
+}
+$('fMode').onclick = e => { const b = e.target.closest('button'); if (b) setFMode(b.dataset.m); };
+$('fPad').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  let v = $('fVal').value; const k = b.dataset.k, max = fMode === 'phone' ? 10 : 8;
+  if (k === 'del') v = v.slice(0, -1); else if (k === 'clr') v = ''; else if (v.length < max) v += k;
+  $('fVal').value = v; paintF();
+};
+async function findCoupons(){
+  const box = $('found'); box.textContent = '';
+  const q = fMode === 'code' ? toAscii($('find').value).toUpperCase() : fMode === 'member' ? normMember($('fVal').value) : $('fVal').value;
+  if (!q) return;
+  msg(box, 'กำลังค้นหา…');
+  let list = [];
+  try {
+    const F = await fb(), col = F.collection(F.db, 'coupons');
+    if (fMode === 'code') { const s = await timeout(F.getDocFromServer(F.doc(F.db, 'coupons', q))); if (s.exists()) list = [s.data()]; }
+    else list = (await timeout(F.getDocsFromServer(F.query(col, F.where(fMode === 'phone' ? 'phone' : 'member', '==', q))))).docs.map(d => d.data());
+  } catch (e) { console.error(e); box.textContent = ''; msg(box, NETERR, 'err'); return; }
+  box.textContent = '';
+  if (!list.length) { msg(box, 'ไม่พบคูปองของ ' + q, 'err'); return; }
+  list.sort((a, b) => (a.redeemed - b.redeemed) || (b.created || '').localeCompare(a.created || ''));
+  list.forEach(c => {
+    const d = document.createElement('div'), expired = !c.redeemed && new Date(c.expires) < new Date();
+    d.className = 'cp' + (c.redeemed || expired ? ' used' : '');
+    const b = document.createElement('b'); b.textContent = c.name + (c.detail ? ' (' + c.detail + ')' : '');
+    const m = document.createElement('div'); m.className = 'meta';
+    m.textContent = 'โค้ด ' + c.code + ' · VIP ' + mask4(c.member) + (c.phone ? ' · โทร ' + mask4(c.phone) : '') + ' · ได้ที่ ' + (c.branch || '-') + ' ' + thDate(c.created) + ' · ใช้ได้ถึง ' + thDate(c.expires) +
+      (c.redeemed ? ' · ใช้แล้ว ' + (c.redeemedAt ? thTime(c.redeemedAt) : '') + ' ' + (c.redeemedBranch || '') + (c.redeemedBy ? ' โดย ' + c.redeemedBy : '') : expired ? ' · หมดอายุแล้ว' : '');
+    d.append(b, m);
+    if (!c.redeemed && !expired) {
+      const bc = document.createElement('div'); bc.className = 'bc'; bc.innerHTML = eanBlock(c.ean13 || (CONFIG.prizes[c.prize] || {}).ean13); if (bc.innerHTML) d.append(bc);
+      const btn = document.createElement('button'); btn.textContent = 'กดใช้คูปองนี้';
+      btn.onclick = async () => {
+        if (!btn.classList.contains('sure')) { btn.classList.add('sure'); btn.textContent = 'กดอีกครั้งเพื่อยืนยันว่าใช้แล้ว'; return; }
+        btn.disabled = true; btn.textContent = 'กำลังบันทึก…';
+        try {
+          const F = await fb();
+          await timeout(F.updateDoc(F.doc(F.db, 'coupons', c.code), { redeemed: true, redeemedAt: F.serverTimestamp(), redeemedBy: ME ? ME.name : '', redeemedBranch: branch() || '' }));
+          findCoupons();
+        } catch (e) { console.error(e); btn.disabled = false; btn.classList.remove('sure'); btn.textContent = 'บันทึกไม่สำเร็จ (อาจถูกใช้ไปแล้ว) กดค้นหาใหม่'; }
+      };
+      d.append(btn);
+    }
+    box.append(d);
+  });
+}
+$('findGo').onclick = findCoupons;
+$('find').addEventListener('keydown', e => { if (e.key === 'Enter') findCoupons(); });
+
+/* ---------------- กรอบอาร์ตเวิร์ก ---------------- */
+const ART_NAMES = { header: 'แถบหัวทุกหน้า', start: 'ภาพหลักหน้าแรก', scan: 'หน้าถ่ายใบเสร็จ', phone: 'หน้ากรอกเบอร์ลูกค้า', staff: 'หน้าพนักงานยืนยัน', spin: 'หน้าวงล้อ', win: 'หน้าได้รางวัล', lose: 'หน้าไว้โอกาสหน้า', menu: 'เมนูพนักงาน' };
+function paintArt(){
+  const A = CONFIG.art || {};
+  document.querySelectorAll('[data-art]').forEach(el => {
+    const k = el.dataset.art, src = A[k], [w, h] = el.dataset.size.split('x');
+    el.style.aspectRatio = w + '/' + h;
+    const on = !!(src || A.showSlots), label = (ART_NAMES[k] || k) + ' ' + w + ' x ' + h + ' px (JPEG)';
+    el.hidden = !on; el.textContent = ''; el.classList.toggle('empty', !src);
+    if (src) { const i = new Image(); i.alt = ''; i.onerror = () => { el.textContent = label; el.classList.add('empty'); }; i.src = src; el.append(i); }
+    else el.textContent = label;
+    const fb2 = k === 'start' ? document.querySelector('#sStart .hero') : k === 'lose' ? $('loseSvg') : null;
+    if (fb2) fb2.hidden = on;
+  });
+}
+
+/* ---------------- แป้น PIN บนจอ (ไม่ใช้คีย์บอร์ด) ---------------- */
+const PAD_KEYS = ['1','2','3','4','5','6','7','8','9','clr','0','del'];
+function pinPad(id){
+  const inp = $(id); if (!inp) return;
+  inp.type = 'hidden';
+  const showEl = document.createElement('div'); showEl.className = 'phone empty pinshow'; showEl.setAttribute('aria-live', 'polite');
+  const padEl = document.createElement('div'); padEl.className = 'pad';
+  PAD_KEYS.forEach(k => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; if (k.length > 1) b.className = 'fn'; b.textContent = k === 'clr' ? 'ล้าง' : k === 'del' ? 'ลบ' : k; padEl.append(b); });
+  inp.after(showEl, padEl);
+  const paint = () => { const n = inp.value.length; showEl.classList.toggle('empty', !n); showEl.textContent = n ? '●'.repeat(n) : 'แตะ PIN ด้านล่าง'; };
+  const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  Object.defineProperty(inp, 'value', { configurable: true, get(){ return d.get.call(inp); }, set(v){ d.set.call(inp, v); paint(); } });
+  padEl.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    let v = inp.value; const k = b.dataset.k;
+    if (k === 'del') v = v.slice(0, -1); else if (k === 'clr') v = ''; else if (v.length < 6) v += k;
+    inp.value = v;
+  };
+  paint();
+}
+['pinIn', 'mPin', 'ovPin', 'stPin'].forEach(pinPad);
+
+/* ---------------- เริ่ม ---------------- */
+setFMode('phone'); paintArt(); paintMute(); paintBranch(); drawWheel(); paintPad();
+if (!navigator.onLine) setNet(false);
+document.fonts && document.fonts.ready.then(drawWheel);
+if (branch()) show('sStart'); else openPin();
+}
+</script>
+<script type="module">
+// ===== เชื่อมฐานข้อมูลกลาง Firebase (โปรเจกต์ groming-game) =====
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, collection, query, where, getDocFromServer, getDocsFromServer, addDoc, updateDoc, deleteDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBwPMELQdDY3Ct0NSvyDAxX2v1KkEvaQ0o",
+  authDomain: "groming-game.firebaseapp.com",
+  projectId: "groming-game",
+  storageBucket: "groming-game.firebasestorage.app",
+  messagingSenderId: "442436760002",
+  appId: "1:442436760002:web:14b44e9e4af4a97989265b"
+};
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  await signInAnonymously(auth);
+  const db = getFirestore(app);
+  window.__fbOk({ db, doc, collection, query, where, getDocFromServer, getDocsFromServer, addDoc, updateDoc, deleteDoc, runTransaction, serverTimestamp });
+} catch (e) { window.__fbFail(e); }
+</script>
+</body>
+</html>
