@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลงทะเบียนพนักงาน · หมุนลุ้นกรูมมิ่งฟรี</title>
+<meta name="theme-color" content="#8fdcf5">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#8fdcf5;--card:#fff;--ink:#173148;--soft:#4f6b80;--line:#cfe9f5;--pink:#ff7fa8;--blue:#1f8fd6;--deep:#0f5f99;--bg2:#eef9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 18px/1.5 Sarabun,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 32px}
+main{max-width:520px;margin:0 auto}
+.card{background:var(--card);border-radius:26px;padding:22px 20px;box-shadow:0 8px 0 rgba(15,95,153,.18)}
+h1{font:700 26px/1.3 Mali,Sarabun,sans-serif;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 8px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select{width:100%;min-height:54px;font:700 21px Sarabun,sans-serif;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:#f6fcff;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.show{min-height:54px;border:2px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 26px Sarabun,sans-serif;letter-spacing:6px;background:#f6fcff}
+.show.empty{color:var(--soft);font-size:17px;letter-spacing:0;font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.pad button{min-height:56px;border:0;border-radius:16px;background:var(--bg2);color:var(--ink);font:700 24px Sarabun,sans-serif;cursor:pointer}
+.pad button.fn{font-size:17px;color:var(--soft)}
+.pad button:active{background:var(--line)}
+button.main{display:block;width:100%;min-height:58px;margin-top:20px;border:0;border-radius:20px;background:var(--pink);color:#fff;font:700 21px Mali,Sarabun,sans-serif;cursor:pointer;box-shadow:0 5px 0 #d4507b}
+button.main:disabled{opacity:.45}
+.err{background:#ffe3ec;color:#a3123f;border-radius:14px;padding:12px 14px;margin:14px 0 0;font-weight:700}
+.err:empty{display:none}
+.ok{text-align:center}
+.ok svg{width:96px;margin:6px auto 4px;display:block}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section class="card" id="form">
+    <h1>ลงทะเบียนพนักงาน</h1>
+    <p class="lead">กรอกชื่อเล่น สาขา และตั้ง PIN ของคุณเอง 6 หลัก แล้วกดส่ง ผู้จัดการจะอนุมัติให้ใช้งาน</p>
+    <label for="nick">ชื่อเล่น</label>
+    <input id="nick" maxlength="30" autocomplete="off" placeholder="เช่น เมย์">
+    <label for="branch">สาขา</label>
+    <select id="branch"><option value="">เลือกสาขา</option></select>
+    <label>ตั้ง PIN 6 หลัก</label>
+    <div class="show empty" id="pinShow" aria-live="polite"></div>
+    <div class="pad" id="pad"></div>
+    <p class="note">ห้ามใช้เลขซ้ำ เลขเรียง หรือปีเกิด PIN นี้ใช้ยืนยันตัวทุกครั้งที่ทำรายการ อย่าบอกคนอื่น</p>
+    <div class="err" id="err"></div>
+    <button class="main" id="send">ส่งคำขอ</button>
+  </section>
+  <section class="card ok" id="done" hidden>
+    <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#d9f6e6"/><path d="M28 50l13 13 27-29" stroke="#21a366" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>ส่งแล้ว</h1>
+    <p class="lead" id="doneMsg"></p>
+    <p class="note">จำ PIN ของคุณไว้ ระบบจะไม่แสดงให้ใครเห็น ถ้าลืมต้องลงทะเบียนใหม่</p>
+  </section>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBwPMELQdDY3Ct0NSvyDAxX2v1KkEvaQ0o",
+  authDomain: "groming-game.firebaseapp.com",
+  projectId: "groming-game",
+  storageBucket: "groming-game.firebasestorage.app",
+  messagingSenderId: "442436760002",
+  appId: "1:442436760002:web:14b44e9e4af4a97989265b"
+};
+// ชื่อสาขาต้องตรงกับ CONFIG.branches ใน index.html และกฎฐานข้อมูล
+const BRANCHES = ['PDPK', 'สาขา 2', 'สาขา 3', 'สาขา 4', 'สาขา 5', 'สาขา 6', 'สาขา 7'];
+const $ = id => document.getElementById(id);
+BRANCHES.forEach(b => { const o = document.createElement('option'); o.value = o.textContent = b; $('branch').append(o); });
+const q = new URLSearchParams(location.search).get('b');           // QR ของแต่ละสาขาใส่ ?b=1 ถึง 7 ได้
+if (q && BRANCHES[+q - 1]) $('branch').value = BRANCHES[+q - 1];
+
+let pin = '';
+['1','2','3','4','5','6','7','8','9','clr','0','del'].forEach(k => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; if (k.length > 1) b.className = 'fn';
+  b.textContent = k === 'clr' ? 'ล้าง' : k === 'del' ? 'ลบ' : k; $('pad').append(b);
+});
+function paint(){ const s = $('pinShow'); s.classList.toggle('empty', !pin); s.textContent = pin ? '●'.repeat(pin.length) : 'แตะตัวเลขด้านล่าง'; }
+$('pad').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
+  if (k === 'del') pin = pin.slice(0, -1); else if (k === 'clr') pin = ''; else if (pin.length < 6) pin += k;
+  $('err').textContent = ''; paint();
+};
+paint();
+
+function weakPin(p){
+  if (!/^\d{6}$/.test(p)) return 'PIN ต้องเป็นตัวเลข 6 หลัก';
+  if (/^(\d)\1+$/.test(p)) return 'ห้ามใช้เลขซ้ำกันทั้งหมด';
+  if ('01234567890123'.includes(p) || '98765432109876'.includes(p)) return 'ห้ามใช้เลขเรียง เช่น 123456';
+  if (/^(\d\d)\1+$/.test(p) || /^(\d{3})\1$/.test(p)) return 'ห้ามใช้เลขที่ซ้ำเป็นชุด เช่น 121212';
+  if (/^(\d)\1(\d)\2(\d)\3$/.test(p)) return 'PIN นี้เดาง่ายเกินไป เลือกใหม่';
+  const dd = +p.slice(0, 2), mm = +p.slice(2, 4);
+  if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12) return 'PIN ดูเหมือนวันเกิด (วัน เดือน ปี) เลือกใหม่';
+  return '';
+}
+async function hashPin(p){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gw2|' + p));
+  return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+}
+
+let db = null;
+async function getDb(){
+  if (db) return db;
+  const app = initializeApp(firebaseConfig);
+  await signInAnonymously(getAuth(app));
+  db = getFirestore(app); return db;
+}
+$('send').onclick = async () => {
+  const btn = $('send'); if (btn.disabled) return;
+  const name = $('nick').value.trim(), branch = $('branch').value;
+  let err = !name ? 'กรอกชื่อเล่น' : !branch ? 'เลือกสาขา' : weakPin(pin);
+  $('err').textContent = err; if (err) return;
+  btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  try {
+    const d = await getDb();
+    await addDoc(collection(d, 'staffRequests'), { name, branch, h: await hashPin(pin), createdAt: serverTimestamp() });
+    $('doneMsg').textContent = name + ' · ' + branch + ' รอผู้จัดการอนุมัติ แล้วใช้ PIN ได้ทุกเครื่อง';
+    pin = ''; $('form').hidden = true; $('done').hidden = false;
+  } catch (e) {
+    console.error(e);
+    $('err').textContent = navigator.onLine ? 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง' : 'ไม่มีอินเทอร์เน็ต เชื่อมต่อแล้วลองใหม่';
+  } finally { btn.disabled = false; btn.textContent = 'ส่งคำขอ'; }
+};
+</script>
+</body>
+</html>
