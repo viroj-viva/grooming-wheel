@@ -341,6 +341,7 @@ input,select{width:100%;min-height:54px;font:700 21px Sarabun,sans-serif;border:
       <div class="qr" id="wQr"></div>
       <div class="bc" id="wBc"></div>
       <p style="margin:10px 0 0;font-size:15px">ใช้ได้ถึง <b id="wExp"></b></p>
+      <p style="margin:6px 0 0;font-size:15px" id="wWhere"></p>
       <p style="margin:4px 0 0;font-size:15px;font-weight:700">ใช้ได้ทุกสาขาที่มีกรูมมิ่ง ใช้ได้ 1 ครั้ง</p>
     </div>
     <p style="margin:0 0 6px;font-weight:700">คูปองเก็บไว้กับเลขสมาชิก <span id="wMember"></span> แล้ว</p>
@@ -387,22 +388,25 @@ const CONFIG = {
   wheelOrder: ['discount', 'none', 'trim', 'none', 'bath', 'none'], // ลำดับช่องบนวงล้อ
   // สาขา: name = ชื่อที่แสดง (ชั่วคราว), onReceipt = ชื่อสาขาที่พิมพ์บนใบเสร็จ ใช้เช็กว่าใบเสร็จตรงสาขาของเครื่อง (ว่างไว้ = ยังไม่เช็ก)
   branches: [
-    { name: 'PDPK', onReceipt: 'ParadisePark' },   // Paradise Park (ใช้ทดสอบ)
-    { name: 'CTEV', onReceipt: '' },               // Eastville
-    { name: 'RLKB', onReceipt: '' },               // Latkrabang
-    { name: 'CMHC', onReceipt: '' },               // Mahachai
-    { name: 'TMBK', onReceipt: '' },               // The Mall Bangkae
-    { name: 'ICSM', onReceipt: '' },               // Iconsiam
-    { name: 'CSRC', onReceipt: '' },               // Sriracha
-    { name: 'SV33', onReceipt: '' },               // Sukhumvit 33
-    { name: 'CHAN', onReceipt: '' },               // Charn
+    // groom: true = สาขาที่มีกรูมมิ่ง ใช้คูปองได้ (สาขาอื่นหมุนได้ แต่ใช้คูปองไม่ได้)
+    { name: 'PDPK', onReceipt: 'ParadisePark', groom: true },   // Paradise Park (ใช้ทดสอบ: เปิดใช้คูปองไว้ชั่วคราว ปิดทีหลัง)
+    { name: 'CTEV', onReceipt: '', groom: true },   // Eastville
+    { name: 'RLKB', onReceipt: '', groom: true },   // Latkrabang
+    { name: 'CMHC', onReceipt: '', groom: true },   // Mahachai
+    { name: 'TMBK', onReceipt: '', groom: true },   // The Mall Bangkae
+    { name: 'ICSM', onReceipt: '', groom: true },   // Iconsiam
+    { name: 'CSRC', onReceipt: '', groom: true },   // Sriracha
+    { name: 'SV33', onReceipt: '', groom: true },   // Sukhumvit 33
+    { name: 'CHAN', onReceipt: '', groom: true },   // Charn
+    { name: 'CCBR', onReceipt: '' }, { name: 'CCWT', onReceipt: '' }, { name: 'CRDC', onReceipt: '' }, { name: 'CTR3', onReceipt: '' },
+    { name: 'ONUT', onReceipt: '' }, { name: 'RPTN', onReceipt: '' }, { name: 'THE9', onReceipt: '' }, { name: 'VICT', onReceipt: '' },
   ],
   // ผู้จัดการไม่มี PIN ในโค้ดแล้ว ใช้บัญชีผู้จัดการใน Firebase (อีเมล + รหัสผ่าน) แทน
   managerEmail: '',               // อีเมลบัญชีผู้จัดการ ใส่ไว้ให้กรอกอัตโนมัติ (ว่างไว้ = ให้พิมพ์เอง)
   // อาร์ตเวิร์ก: ใส่ชื่อไฟล์รูปที่วางไว้ในโฟลเดอร์ art/ เช่น 'art/start.jpg' (ว่างไว้ = ยังไม่มีรูป)
   // ขนาด (JPEG): header 2048x400, start 2048x1152, scan 1600x600, phone 1600x600, staff 1600x400, spin 1600x400, win 1600x900, lose 1600x900, menu 1600x400
   art: { header: '', start: '', scan: '', phone: '', staff: '', spin: '', win: '', lose: '', menu: '', showSlots: true },
-  couponDays: 30,                 // คูปองใช้ได้กี่วัน (ค่าตัวอย่าง)
+  couponDays: 31,                 // คูปองใช้ได้ถึงสิ้นวันที่ 31 นับจากวันหมุน (เวลาไทย) ต้องตรงกับกฎฐานข้อมูล
   rules: {
     receiptOnce: true,            // ใบเสร็จ 1 ใบ หมุนได้ครั้งเดียว (เช็กกับฐานข้อมูลกลาง)
     memberOncePerDay: true,       // บัตร VIP 1 ใบ หมุนได้วันละครั้ง (เช็กกับฐานข้อมูลกลาง)
@@ -433,6 +437,8 @@ const mask4 = p => '••••' + String(p || '').slice(-4);
 const branch = () => store.get('branch', null);
 const BR = CONFIG.branches.map(b => b.name);
 const branchNo = () => BR.indexOf(branch()) + 1;
+const GROOM = CONFIG.branches.filter(b => b.groom && b.name !== 'PDPK').map(b => b.name);
+const canRedeem = () => !!(CONFIG.branches.find(b => b.name === branch()) || {}).groom;
 const squash = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /* ---------------- ฐานข้อมูลกลาง (Firebase) ---------------- */
@@ -801,9 +807,12 @@ $('spin').onclick = async () => {
   const key = pick(), prize = CONFIG.prizes[key], now = new Date();
   let cp = null;
   if (!prize.lose) {
-    const exp = new Date(now); exp.setDate(exp.getDate() + CONFIG.couponDays);
+    // หมดอายุตอนเที่ยงคืน (เวลาไทย) หลังวันที่ 31 นับจากวันหมุน: วันหมุน + 31 ยังใช้ได้ทั้งวัน
+    const [yy, mm, dd] = dayKey(now).split('-').map(Number);
+    const expMs = Date.UTC(yy, mm - 1, dd) + (CONFIG.couponDays + 1) * 864e5 - 7 * 36e5;
+    const exp = new Date(expMs);
     cp = { code: newCode(), prize: key, name: prize.name, detail: prize.detail || '', ean13: prize.ean13 || '', member: S.member, phone: S.phone, receipt: S.receipt,
-           branch: branch(), by: S.by, created: now.toISOString(), expires: exp.toISOString(), redeemed: false, _exp: exp };
+           branch: branch(), by: S.by, created: now.toISOString(), expires: new Date(expMs - 1000).toISOString(), redeemed: false, _exp: exp };
   }
   const rec = { receipt: S.receipt, member: S.member, phone: S.phone, day: dayKey(now), time: now.toISOString(), branch: branch(), total: S.total,
                 rdate: S.rdate ? dayKey(S.rdate) : '', prize: prize.name, code: cp ? cp.code : '', by: S.by, staffOverride: S.override || '', memberSrc: S.memberSrc };
@@ -833,7 +842,7 @@ $('spin').onclick = async () => {
     if (prize.lose) { aww(); show('sLose'); return; }
     cheer();
     $('wPrize').textContent = prize.name; $('wDetail').textContent = prize.detail; $('wDetail').hidden = !prize.detail;
-    $('wCode').textContent = cp.code; $('wQr').innerHTML = qrSvg(cp.code); $('wBc').innerHTML = eanBlock(cp.ean13); $('wBc').hidden = !cp.ean13; $('wExp').textContent = thDate(cp.expires);
+    $('wCode').textContent = cp.code; $('wQr').innerHTML = qrSvg(cp.code); $('wBc').innerHTML = eanBlock(cp.ean13); $('wBc').hidden = !cp.ean13; $('wExp').textContent = thDate(cp.expires); $('wWhere').textContent = 'ใช้คูปองได้ที่สาขาที่มีบริการกรูมมิ่ง: ' + GROOM.join(', ');
     $('wMember').textContent = mask4(S.member); $('wPhone').textContent = mask4(S.phone); $('wBranch').textContent = branch(); $('wReceipt').textContent = S.receipt; $('wTime').textContent = thTime(now);
     $('bub').innerHTML = Array.from({ length: 14 }, () => { const s = 14 + Math.random() * 30; return '<span style="left:' + (Math.random() * 95) + '%;width:' + s + 'px;height:' + s + 'px;animation-delay:' + (Math.random() * 2.5).toFixed(2) + 's"></span>'; }).join('');
     show('sWin');
@@ -1037,7 +1046,11 @@ async function findCoupons(){
     m.textContent = 'โค้ด ' + c.code + ' · VIP ' + mask4(c.member) + (c.phone ? ' · โทร ' + mask4(c.phone) : '') + ' · ได้ที่ ' + (c.branch || '-') + ' ' + thDate(c.created) + ' · ใช้ได้ถึง ' + thDate(c.expires) +
       (c.redeemed ? ' · ใช้แล้ว ' + (c.redeemedAt ? thTime(c.redeemedAt) : '') + ' ' + (c.redeemedBranch || '') + (c.redeemedBy ? ' โดย ' + c.redeemedBy : '') : expired ? ' · หมดอายุแล้ว' : '');
     d.append(b, m);
-    if (!c.redeemed && !expired) {
+    if (!c.redeemed && !expired && !canRedeem()) {
+      const n = document.createElement('p'); n.className = 'sub'; n.style.fontWeight = '400';
+      n.textContent = 'สาขานี้ไม่มีบริการกรูมมิ่ง ใช้คูปองได้ที่ ' + GROOM.join(', ');
+      d.append(n);
+    } else if (!c.redeemed && !expired) {
       const bc = document.createElement('div'); bc.className = 'bc'; bc.innerHTML = eanBlock(c.ean13 || (CONFIG.prizes[c.prize] || {}).ean13); if (bc.innerHTML) d.append(bc);
       const btn = document.createElement('button'); btn.textContent = 'กดใช้คูปองนี้';
       btn.onclick = async () => {
