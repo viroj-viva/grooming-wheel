@@ -673,7 +673,7 @@ async function checkPin(v){
     try {
       const F = await fb(), h = await hashPin(v);
       const qs = await timeout(F.getDocsFromServer(F.query(F.collection(F.db, 'staff'), F.where('h', '==', h))));
-      if (!qs.empty) who = { name: qs.docs[0].data().name, mgr: false };
+      if (!qs.empty) who = { name: qs.docs[0].data().name, branch: qs.docs[0].data().branch || '', mgr: false };
     } catch (e) { console.error(e); return { err: NETERR }; }
   }
   if (who) { store.set('pinLock', { fails: 0, until: 0 }); return { who }; }
@@ -796,7 +796,7 @@ $('mOk').onclick = async () => {
       } catch (e) { console.error(e); err = NETERR; }
     }
     $('mErr').textContent = err;
-    if (!err) { S.member = v; S.by = pc.who.name; S.memberSrc = v === S.ocrMember ? 'ocr' : 'staff'; $('mPin').value = ''; show('sSpin'); }
+    if (!err) { S.member = v; S.by = pc.who.name; S.byBranch = pc.who.branch || ''; S.memberSrc = v === S.ocrMember ? 'ocr' : 'staff'; $('mPin').value = ''; show('sSpin'); }
   } finally { btn.disabled = false; }
 };
 
@@ -815,7 +815,7 @@ $('spin').onclick = async () => {
            branch: branch(), by: S.by, created: now.toISOString(), expires: new Date(expMs - 1000).toISOString(), redeemed: false, _exp: exp };
   }
   const rec = { receipt: S.receipt, member: S.member, phone: S.phone, day: dayKey(now), time: now.toISOString(), branch: branch(), total: S.total,
-                rdate: S.rdate ? dayKey(S.rdate) : '', prize: prize.name, code: cp ? cp.code : '', by: S.by, staffOverride: S.override || '', memberSrc: S.memberSrc };
+                rdate: S.rdate ? dayKey(S.rdate) : '', prize: prize.name, code: cp ? cp.code : '', by: S.by, byBranch: S.byBranch || '', staffOverride: S.override || '', memberSrc: S.memberSrc };
   try {
     const F = await fb();
     rec.at = F.serverTimestamp();
@@ -932,7 +932,7 @@ $('stAdd').onclick = async () => {
   try {
     const F = await fb(), h = await hashPin(pin);
     const all = (await timeout(F.getDocsFromServer(F.collection(MGR.db, 'staff')))).docs.map(d => d.data());
-    if (all.some(x => x.name === name)) err = 'มีชื่อนี้แล้ว';
+    if (all.some(x => x.name === name && (x.branch || '') === (branch() || ''))) err = 'สาขานี้มีชื่อนี้แล้ว ใช้ชื่อที่ต่างกัน เช่น บีเล็ก บีใหญ่';
     else if (all.some(x => x.h === h)) err = 'PIN นี้มีคนใช้แล้ว เลือก PIN อื่น';
     else await timeout(F.addDoc(F.collection(MGR.db, 'staff'), { name, h, added: new Date().toISOString(), branch: branch() || '', approvedBy: MGR.name }));
   } catch (e) { console.error(e); err = NETERR; }
@@ -960,6 +960,8 @@ async function paintRequests(){
         const F = await fb();
         const same = (await timeout(F.getDocsFromServer(F.query(F.collection(MGR.db, 'staff'), F.where('h', '==', r.h))))).docs;
         if (same.length) { note.textContent = 'PIN นี้ซ้ำกับพนักงานที่มีอยู่ ให้กดไม่อนุมัติ แล้วให้พนักงานส่งใหม่ด้วย PIN อื่น'; yes.disabled = no.disabled = false; return; }
+        const sameName = (await timeout(F.getDocsFromServer(F.query(F.collection(MGR.db, 'staff'), F.where('name', '==', r.name))))).docs.filter(x => (x.data().branch || '') === r.branch);
+        if (sameName.length) { note.textContent = 'สาขา ' + r.branch + ' มีพนักงานชื่อ ' + r.name + ' แล้ว ให้กดไม่อนุมัติ แล้วให้พนักงานส่งใหม่ด้วยชื่อที่ต่างกัน เช่น บีเล็ก บีใหญ่'; yes.disabled = no.disabled = false; return; }
         const bt = F.writeBatch(MGR.db);
         bt.set(F.doc(F.collection(MGR.db, 'staff')), { name: r.name, branch: r.branch, h: r.h, added: new Date().toISOString(), approvedBy: MGR.name });
         bt.delete(ds.ref);
@@ -990,7 +992,7 @@ async function paintSettings(){
   h.textContent = '';
   t.sort((a, b) => (b.time || '').localeCompare(a.time || ''));
   $('todayCount').textContent = '(' + t.length + ' ครั้ง)';
-  t.forEach(x => { const r = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = new Date(x.time).toTimeString().slice(0, 5); b.textContent = (x.staffOverride ? '[ยืนยันใบเสร็จแทน: ' + x.staffOverride + '] ' : '') + (x.memberSrc === 'staff' ? '[กรอกเลขบัตรเอง] ' : '') + (x.by ? 'โดย ' + x.by + ' · ' : '') + x.prize + ' · VIP ' + mask4(x.member) + (x.phone ? ' · โทร ' + mask4(x.phone) : '') + ' · ' + x.receipt + (x.code ? ' · ' + x.code : ''); r.append(a, b); h.append(r); });
+  t.forEach(x => { const r = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = new Date(x.time).toTimeString().slice(0, 5); b.textContent = (x.staffOverride ? '[ยืนยันใบเสร็จแทน: ' + x.staffOverride + '] ' : '') + (x.memberSrc === 'staff' ? '[กรอกเลขบัตรเอง] ' : '') + (x.by ? 'โดย ' + x.by + (x.byBranch ? ' (' + x.byBranch + ')' : '') + ' · ' : '') + x.prize + ' · VIP ' + mask4(x.member) + (x.phone ? ' · โทร ' + mask4(x.phone) : '') + ' · ' + x.receipt + (x.code ? ' · ' + x.code : ''); r.append(a, b); h.append(r); });
   if (!t.length) msg(h, 'ยังไม่มี');
 }
 $('saveBranch').onclick = () => { if (!(ME && ME.mgr) || (ROLE && ROLE.role === 'branch')) return; store.set('branch', $('branchSel').value); paintBranch(); ME = null; mgrDone(); resetFlow(); };
@@ -1058,7 +1060,7 @@ async function findCoupons(){
         btn.disabled = true; btn.textContent = 'กำลังบันทึก…';
         try {
           const F = await fb();
-          await timeout(F.updateDoc(F.doc(F.db, 'coupons', c.code), { redeemed: true, redeemedAt: F.serverTimestamp(), redeemedBy: ME ? ME.name : '', redeemedBranch: branch() || '' }));
+          await timeout(F.updateDoc(F.doc(F.db, 'coupons', c.code), { redeemed: true, redeemedAt: F.serverTimestamp(), redeemedBy: ME ? ME.name + (ME.branch ? ' (' + ME.branch + ')' : '') : '', redeemedBranch: branch() || '' }));
           findCoupons();
         } catch (e) { console.error(e); btn.disabled = false; btn.classList.remove('sure'); btn.textContent = 'บันทึกไม่สำเร็จ (อาจถูกใช้ไปแล้ว) กดค้นหาใหม่'; }
       };
