@@ -4,7 +4,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function branchNames() { return ['PDPK', 'สาขา 2', 'สาขา 3', 'สาขา 4', 'สาขา 5', 'สาขา 6', 'สาขา 7']; }
+    function branchNames() { return ['PDPK', 'CTEV', 'RLKB', 'CMHC', 'TMBK', 'ICSM', 'CSRC', 'SV33', 'CHAN']; }
     function p(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
     function signedIn() { return request.auth != null; }
     // เครื่องร้าน = บัญชีที่มีเอกสารใน roles (สร้างได้จากหน้า Firebase เท่านั้น)

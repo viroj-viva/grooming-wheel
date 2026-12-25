@@ -71,10 +71,10 @@ const firebaseConfig = {
   appId: "1:442436760002:web:14b44e9e4af4a97989265b"
 };
 // ชื่อสาขาต้องตรงกับ CONFIG.branches ใน index.html และกฎฐานข้อมูล
-const BRANCHES = ['PDPK', 'สาขา 2', 'สาขา 3', 'สาขา 4', 'สาขา 5', 'สาขา 6', 'สาขา 7'];
+const BRANCHES = ['PDPK', 'CTEV', 'RLKB', 'CMHC', 'TMBK', 'ICSM', 'CSRC', 'SV33', 'CHAN'];
 const $ = id => document.getElementById(id);
 BRANCHES.forEach(b => { const o = document.createElement('option'); o.value = o.textContent = b; $('branch').append(o); });
-const q = new URLSearchParams(location.search).get('b');           // QR ของแต่ละสาขาใส่ ?b=1 ถึง 7 ได้
+const q = new URLSearchParams(location.search).get('b');           // QR ของแต่ละสาขาใส่ ?b=1 ถึง 9 ได้ (1 = PDPK, 2 = CTEV ... 9 = CHAN ตามลำดับรายชื่อ)
 if (q && BRANCHES[+q - 1]) $('branch').value = BRANCHES[+q - 1];
 
 let pin = '';

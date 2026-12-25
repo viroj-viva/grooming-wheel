@@ -387,9 +387,15 @@ const CONFIG = {
   wheelOrder: ['discount', 'none', 'trim', 'none', 'bath', 'none'], // ลำดับช่องบนวงล้อ
   // สาขา: name = ชื่อที่แสดง (ชั่วคราว), onReceipt = ชื่อสาขาที่พิมพ์บนใบเสร็จ ใช้เช็กว่าใบเสร็จตรงสาขาของเครื่อง (ว่างไว้ = ยังไม่เช็ก)
   branches: [
-    { name: 'PDPK', onReceipt: 'ParadisePark' },
-    { name: 'สาขา 2', onReceipt: '' }, { name: 'สาขา 3', onReceipt: '' }, { name: 'สาขา 4', onReceipt: '' },
-    { name: 'สาขา 5', onReceipt: '' }, { name: 'สาขา 6', onReceipt: '' }, { name: 'สาขา 7', onReceipt: '' },
+    { name: 'PDPK', onReceipt: 'ParadisePark' },   // Paradise Park (ใช้ทดสอบ)
+    { name: 'CTEV', onReceipt: '' },               // Eastville
+    { name: 'RLKB', onReceipt: '' },               // Latkrabang
+    { name: 'CMHC', onReceipt: '' },               // Mahachai
+    { name: 'TMBK', onReceipt: '' },               // The Mall Bangkae
+    { name: 'ICSM', onReceipt: '' },               // Iconsiam
+    { name: 'CSRC', onReceipt: '' },               // Sriracha
+    { name: 'SV33', onReceipt: '' },               // Sukhumvit 33
+    { name: 'CHAN', onReceipt: '' },               // Charn
   ],
   // ผู้จัดการไม่มี PIN ในโค้ดแล้ว ใช้บัญชีผู้จัดการใน Firebase (อีเมล + รหัสผ่าน) แทน
   managerEmail: '',               // อีเมลบัญชีผู้จัดการ ใส่ไว้ให้กรอกอัตโนมัติ (ว่างไว้ = ให้พิมพ์เอง)
